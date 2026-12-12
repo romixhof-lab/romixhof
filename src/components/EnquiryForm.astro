@@ -1,0 +1,62 @@
+---
+import { site } from "../config/site";
+interface Props {
+  kind: "Reservation" | "Catering";
+  packages?: readonly { id: string; name: string }[];
+  submitLabel?: string;
+}
+const { kind, packages = [], submitLabel = "Prepare WhatsApp Enquiry" } = Astro.props;
+---
+<form class="enquiry-form" data-enquiry-form data-enquiry-kind={kind} data-whatsapp-number={site.whatsappNumber} novalidate>
+  {kind === "Catering" && <label>Package selection<select name="package" required><option value="">Choose a menu package</option>{packages.map((item) => <option value={item.name}>{item.name}</option>)}<option value="Not sure yet">Not sure yet</option></select></label>}
+  <div class="enquiry-form__grid">
+    <label>Customer name<input name="name" autocomplete="name" required minlength="2" maxlength="100" /></label>
+    <label>{kind === "Catering" ? "Event date" : "Preferred date"}<input name="date" type="date" required /></label>
+    {kind === "Reservation" && <label>Preferred time<input name="time" type="time" required /></label>}
+    <label>Guest count<input name="guests" type="number" min="1" step="1" required inputmode="numeric" /></label>
+    <label class="enquiry-form__wide">{kind === "Catering" ? "Additional requirements" : "Special requests"}<textarea name="details" rows="4" maxlength="1000"></textarea></label>
+  </div>
+  <p class="enquiry-form__confirmation">Submitting an enquiry does not confirm a reservation or catering order. The Romix team must confirm availability.</p>
+  <button class="gold-button gold-button--solid" type="submit" data-analytics-event={kind === "Reservation" ? "reservation_enquiry_click" : "bulk_order_enquiry_click"}>{submitLabel}</button>
+  <p class="enquiry-form__status" data-enquiry-status role="status" aria-live="polite"></p>
+</form>
+<script>
+  import { buildWhatsAppHref, formatEnquiryMessage } from "../utils/whatsapp";
+  const forms = document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]");
+  const dateInTimezone = (date: Date, timeZone: string) => {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+    return Object.fromEntries(parts.filter((part) => part.type !== "literal").map((part) => [part.type, part.value]));
+  };
+  for (const form of forms) {
+    const dateField = form.elements.namedItem("date");
+    if (dateField instanceof HTMLInputElement) {
+      const parts = dateInTimezone(new Date(), "Asia/Kolkata");
+      dateField.min = `${parts.year}-${parts.month}-${parts.day}`;
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>("[data-enquiry-status]");
+      if (!form.reportValidity()) {
+        status && (status.textContent = "Please check the required fields and try again.");
+        return;
+      }
+      const data = new FormData(form);
+      const message = formatEnquiryMessage({
+        kind: form.dataset.enquiryKind ?? "Restaurant",
+        name: String(data.get("name") ?? "").trim(),
+        date: String(data.get("date") ?? ""),
+        time: String(data.get("time") ?? ""),
+        guests: String(data.get("guests") ?? ""),
+        packageName: String(data.get("package") ?? ""),
+        details: [new URLSearchParams(window.location.search).get("enquiry") && `Enquiry type: ${new URLSearchParams(window.location.search).get("enquiry")}`, String(data.get("details") ?? "").trim()].filter(Boolean).join("\n"),
+      });
+      const href = buildWhatsAppHref(form.dataset.whatsappNumber ?? "", message);
+      if (href) {
+        window.open(href, "_blank", "noopener,noreferrer");
+        status && (status.textContent = "WhatsApp opened with your enquiry. Please send the message, then wait for Romix to confirm.");
+      } else {
+        status && (status.textContent = "Online enquiries are currently unavailable. Please contact the restaurant through a confirmed channel.");
+      }
+    });
+  }
+</script>

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "dataStatus": "verified",
+  "sourcePdf": "reference/Romix Menu Revised.pdf",
+  "sourcePdfPage": 10,
+  "items": [
+    {
+      "id": "bulk-zafaran-dawat-style-chicken-handi-with-raita-mirchi-ka-salan",
+      "name": "Zafaran Dawat Style Chicken Handi with Raita + Mirchi Ka Salan",
+      "category": "bulk-orders",
+      "subcategory": null,
+      "description": null,
+      "notes": null,
+      "dietaryClassification": "unverified",
+      "dietaryReviewStatus": "needs-review",
+      "currency": "INR",
+      "price": null,
+      "priceVariants": [
+        {
+          "label": "30-35 Pax",
+          "price": 5555,
+          "servingQuantity": "30-35 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        },
+        {
+          "label": "50 Pax",
+          "price": 7499,
+          "servingQuantity": "50 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        },
+        {
+          "label": "100 Pax",
+          "price": 13499,
+          "servingQuantity": "100 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        }
+      ],
+      "servingQuantity": null,
+      "imageAssetId": "bulk-order-chicken-handi",
+      "signatureDish": false,
+      "availability": "available",
+      "sourcePdfPage": 10,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bulk-zafaran-dawat-style-mutton-handi-with-raita-mirchi-ka-salan",
+      "name": "Zafaran Dawat Style Mutton Handi with Raita + Mirchi Ka Salan",
+      "category": "bulk-orders",
+      "subcategory": null,
+      "description": null,
+      "notes": null,
+      "dietaryClassification": "unverified",
+      "dietaryReviewStatus": "needs-review",
+      "currency": "INR",
+      "price": null,
+      "priceVariants": [
+        {
+          "label": "30-35 Pax",
+          "price": 7499,
+          "servingQuantity": "30-35 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        },
+        {
+          "label": "50 Pax",
+          "price": 9499,
+          "servingQuantity": "50 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        },
+        {
+          "label": "100 Pax",
+          "price": 16499,
+          "servingQuantity": "100 Pax",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        }
+      ],
+      "servingQuantity": null,
+      "imageAssetId": "bulk-order-mutton-handi",
+      "signatureDish": false,
+      "availability": "available",
+      "sourcePdfPage": 10,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bulk-kaddu-ki-keer",
+      "name": "Kaddu Ki Keer",
+      "category": "bulk-orders",
+      "subcategory": null,
+      "description": null,
+      "notes": null,
+      "dietaryClassification": "unverified",
+      "dietaryReviewStatus": "needs-review",
+      "currency": "INR",
+      "price": null,
+      "priceVariants": [
+        {
+          "label": "Per kilogram",
+          "price": 500,
+          "servingQuantity": "1 Kg",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        }
+      ],
+      "servingQuantity": null,
+      "imageAssetId": null,
+      "signatureDish": false,
+      "availability": "available",
+      "sourcePdfPage": 10,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bulk-qubani-ka-meetha",
+      "name": "Qubani Ka Meetha",
+      "category": "bulk-orders",
+      "subcategory": null,
+      "description": null,
+      "notes": null,
+      "dietaryClassification": "unverified",
+      "dietaryReviewStatus": "needs-review",
+      "currency": "INR",
+      "price": null,
+      "priceVariants": [
+        {
+          "label": "Per kilogram",
+          "price": 550,
+          "servingQuantity": "1 Kg",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        }
+      ],
+      "servingQuantity": null,
+      "imageAssetId": null,
+      "signatureDish": false,
+      "availability": "available",
+      "sourcePdfPage": 10,
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "bulk-double-ka-meetha",
+      "name": "Double Ka Meetha",
+      "category": "bulk-orders",
+      "subcategory": null,
+      "description": null,
+      "notes": null,
+      "dietaryClassification": "unverified",
+      "dietaryReviewStatus": "needs-review",
+      "currency": "INR",
+      "price": null,
+      "priceVariants": [
+        {
+          "label": "Per kilogram",
+          "price": 400,
+          "servingQuantity": "1 Kg",
+          "availability": "available",
+          "verificationStatus": "verified",
+          "sourcePdfPage": 10
+        }
+      ],
+      "servingQuantity": null,
+      "imageAssetId": null,
+      "signatureDish": false,
+      "availability": "available",
+      "sourcePdfPage": 10,
+      "verificationStatus": "verified"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+---
+import { navigation } from "../data/navigation";
+interface Props { pathname: string }
+const { pathname } = Astro.props;
+---
+<nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" inert><ul>{navigation.map((item) => <li class:list={["mobile-nav__item", item.href === "/reserve/" && "mobile-nav__item--reserve"]}>{item.children ? <><button class="mobile-nav__toggle" type="button" aria-expanded="false">{item.label}<span aria-hidden="true">＋</span></button><ul class="mobile-nav__submenu"><li><a href={item.href}>Explore {item.label}</a></li>{item.children.map((child) => <li><a href={child.href} aria-current={pathname === child.href ? "page" : undefined}>{child.label}</a></li>)}</ul></> : <a href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.href === "/reserve/" ? "Reserve a Table" : item.label}</a>}</li>)}</ul></nav>

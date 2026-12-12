@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import GoldButton from "../components/GoldButton.astro";
+import LocateUs from "../components/LocateUs.astro";
+import { BadgeCheck, ChevronLeft, ChevronRight, Droplets, Sparkles, UtensilsCrossed } from "@lucide/astro";
+import { site, featureEnabled, isPublicRelease, addressLines, directionsUrl } from "../config/site";
+import manifest from "../data/image-manifest.json";
+import { heroSlides, lunchSpecial, menuCards, menuPdfVerified, menuPromises, signatureDishes } from "../data/homepage";
+
+const assetIsPlaceholder = (assetId: string) => manifest.assets.find((asset) => asset.assetId === assetId)?.isPlaceholder ?? true;
+const heroAssetAvailable = (assetId: string) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+  if (!asset) throw new Error(`Image manifest does not contain assetId: ${assetId}`);
+  return !asset.isPlaceholder && (!isPublicRelease || asset.approvalStatus === "approved");
+};
+const availableHeroSlides = heroSlides.filter((slide) => heroAssetAvailable(slide.assetId));
+const assetIsSynthetic = (assetId: string) => manifest.assets.find((asset) => asset.assetId === assetId)?.sourceType === "synthetic";
+const showLunchSpecials = !isPublicRelease || menuPdfVerified;
+const showMenuPromises = !isPublicRelease || menuPdfVerified;
+const homepageDishes = signatureDishes.filter((dish) => !isPublicRelease || dish.verifiedFromPdf);
+const showSignatureDishes = homepageDishes.length > 0;
+const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-exterior-01");
+---
+<BaseLayout transparentHeader structuredData title="Romix House of Flavours | Multi-cuisine Restaurant" description="Discover Romix House of Flavours, a multi-cuisine restaurant serving Zafrani Chicken Biryani, boneless mutton biryani, lunch combos and Apricot Delight.">
+<main id="main-content" class="romix-home">
+  <section class="home-hero" aria-label="Romix dining highlights" data-reveal>
+    <div class="home-hero__content"><p class="eyebrow">ROMIX · HOUSE OF FLAVOURS</p><h1>Where Every Flavour<br /><em>Tells a Story.</em></h1><p>Discover signature dishes, aromatic biryanis, flavourful grills and unforgettable dining experiences.</p><div class="hero-actions"><GoldButton href="/menu/" variant="solid">Explore Our Menu</GoldButton>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div></div>
+    {availableHeroSlides.length > 0 && <div class="home-hero__visual" data-hero-carousel role="region" aria-label="Food highlights" aria-roledescription={availableHeroSlides.length > 1 ? "carousel" : undefined}>
+      {availableHeroSlides.map((slide, index) => <div class="home-hero__slide" data-hero-slide data-active={index === 0} aria-hidden={index === 0 ? undefined : "true"} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${availableHeroSlides.length}`}>
+        <ResponsiveImage assetId={slide.assetId} mobileAssetId={heroAssetAvailable(slide.mobileAssetId) ? slide.mobileAssetId : undefined} loading={index === 0 ? "eager" : "lazy"} priority={index === 0} sizes="100vw" class="home-hero__image" />
+        {(assetIsSynthetic(slide.assetId) || (heroAssetAvailable(slide.mobileAssetId) && assetIsSynthetic(slide.mobileAssetId))) && <span class="home-hero__illustration">Illustration</span>}
+      </div>)}
+      {availableHeroSlides.length > 1 && <div class="home-hero__controls" aria-label="Hero slideshow controls" hidden><button type="button" data-hero-prev aria-label="Previous image"><ChevronLeft size={21} /></button><span data-hero-count aria-hidden="true">01 / {String(availableHeroSlides.length).padStart(2, "0")}</span><button type="button" data-hero-next aria-label="Next image"><ChevronRight size={21} /></button><button type="button" data-hero-pause>Pause</button></div>}
+    </div>}
+  </section>
+
+  <section class="home-about" data-reveal aria-labelledby="about-romix-title">
+    <div class="home-about__image-wrap"><ResponsiveImage assetId="brand-story" sizes="(min-width: 900px) 48vw, 100vw" class="home-about__image" /></div>
+    <div class="home-about__copy"><p class="eyebrow">WELCOME TO ROMIX</p><h2 id="about-romix-title">A Celebration<br /><em>of Flavours</em></h2><p>Romix is a multi-cuisine restaurant offering Indian cuisine, tandoori specialities, Chinese dishes, biryanis and desserts.</p><a class="text-cta" href="/about/">Discover Our Story <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  {showSignatureDishes && <section class="home-signatures content-wrap" data-reveal aria-labelledby="signature-title">
+    <SectionHeading id="signature-title" eyebrow="MADE TO BE REMEMBERED" title="Signature Flavours of Romix" description="Explore a selection of Romix favourites." />
+    <div class="home-signature-grid">{homepageDishes.map((dish) => <article class="home-dish-card">
+      <a href="/menu/" class="home-dish-card__image" aria-label={`${dish.name} — explore the menu`} data-analytics-event="signature_dish_click" data-analytics-label={dish.name}><ResponsiveImage assetId={dish.assetId} sizes="(min-width: 1100px) 33vw, (min-width: 650px) 50vw, 100vw" /></a>
+      <h3>{dish.name}</h3>
+    </article>)}</div>
+  </section>}
+
+  <section class="home-menus" data-reveal aria-labelledby="menus-title">
+    <div class="content-wrap"><SectionHeading id="menus-title" eyebrow="SOMETHING FOR EVERY OCCASION" title="Discover Our Menus" description="Find a menu to suit the moment." /></div>
+    <div class="home-menu-grid">{menuCards.map((menu) => <a class="home-menu-card" href={menu.href} aria-label={`Explore ${menu.name}`}><span class="home-menu-card__image"><ResponsiveImage assetId={menu.assetId} sizes="(min-width: 1000px) 25vw, (min-width: 650px) 50vw, 85vw" /></span><span class="home-menu-card__title">{menu.name}<span aria-hidden="true">↗</span></span></a>)}</div>
+    <div class="section-action"><GoldButton href="/menu/">View Complete Menu</GoldButton></div>
+  </section>
+
+  {showLunchSpecials && <section class="lunch-feature" data-reveal aria-labelledby="lunch-feature-title">
+    <div class="lunch-feature__image"><ResponsiveImage assetId="lunch-special-combo" sizes="(min-width: 900px) 56vw, 100vw" /></div>
+    <div class="lunch-feature__copy"><p class="eyebrow">WEEKDAY LUNCH SPECIALS</p><h2 id="lunch-feature-title">Make Your Lunch<br /><em>Break Special</em></h2><ul class="lunch-details"><li>{lunchSpecial.days}</li><li>{lunchSpecial.hours}</li><li>{lunchSpecial.price}</li><li>{lunchSpecial.serving}</li></ul><GoldButton href="/menu/lunch/" variant="solid">Explore Lunch Combos</GoldButton></div>
+  </section>}
+
+  {showMenuPromises && <section class="home-promises content-wrap" data-reveal aria-labelledby="promises-title">
+    <SectionHeading id="promises-title" eyebrow="OUR PROMISE" title="Thoughtfully prepared." description="The commitments listed on the Romix menu." />
+    <div class="promise-grid">{menuPromises.map((promise) => <article class="promise-card"><span class="promise-card__icon" aria-hidden="true">{promise.icon === "sparkles" ? <Sparkles size={24} /> : promise.icon === "water" ? <Droplets size={24} /> : promise.icon === "utensils" ? <UtensilsCrossed size={24} /> : <BadgeCheck size={24} />}</span><p>{promise.text}</p></article>)}</div>
+  </section>}
+
+  <section class="bulk-orders content-wrap" data-reveal aria-labelledby="bulk-orders-title">
+    <SectionHeading eyebrow="FOR SHARING, BY THE HANDI" title="Bulk Orders" description="Romix favourites for a table with room for more." />
+    <div class="bulk-order-grid"><article class="bulk-order-card"><ResponsiveImage assetId="bulk-order-chicken-handi" sizes="(min-width: 800px) 50vw, 100vw" /><div><h3>Zafrani Dawat Style Chicken Handi</h3></div></article><article class="bulk-order-card"><ResponsiveImage assetId="bulk-order-mutton-handi" sizes="(min-width: 800px) 50vw, 100vw" /><div><h3>Zafrani Dawat Style Mutton Handi</h3></div></article><article class="bulk-order-note"><p class="eyebrow">SWEETEN THE GATHERING</p><h3>Sweets by kilogram</h3></article></div>
+    {featureEnabled("catering") && <div class="section-action"><GoldButton href="/order/catering/">Explore Catering Menu</GoldButton></div>}
+  </section>
+
+  <section class="home-gallery content-wrap" data-reveal aria-labelledby="gallery-title">
+    <SectionHeading id="gallery-title" eyebrow="A GLIMPSE OF ROMIX" title="The Gallery" description="A first look at the Romix image collection." />
+    <div class="home-gallery-grid">{["gallery-01", "gallery-02", "gallery-03", "gallery-04", "gallery-05", "gallery-06"].map((assetId) => <a href="/gallery/" aria-label="Explore the Romix gallery"><ResponsiveImage assetId={assetId} sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" /></a>)}</div>
+    <div class="section-action"><GoldButton href="/gallery/">Explore Gallery</GoldButton></div>
+  </section>
+
+  <section class="visit-romix" data-reveal aria-labelledby="visit-romix-title">
+    <div class="visit-romix__copy"><p class="eyebrow">WE LOOK FORWARD TO WELCOMING YOU</p><h2 id="visit-romix-title">Visit Romix</h2>
+      <dl class="visit-details">
+        {addressLines.length > 0 && <div><dt>Location</dt><dd>{addressLines.join(", ")}</dd></div>}
+        {site.openingHours.map((entry) => <div><dt>{entry.days}</dt><dd>{entry.hours}</dd></div>)}
+        {site.telephone && <div><dt>Call</dt><dd><a href={`tel:${site.telephone}`} data-analytics-event="call_click">{site.displayPhone}</a></dd></div>}
+        {site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+      </dl>
+      {!addressLines.length && !site.openingHours.length && !site.telephone && !site.email && <p class="visit-pending">Location, opening hours and contact details will appear here once confirmed.</p>}
+      <div class="visit-actions">{directionsUrl && <a class="text-cta" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="directions_click">Directions <span aria-hidden="true">↗</span></a>}{featureEnabled("reservations") && <a class="text-cta" href="/reserve/" data-analytics-event="reservation_enquiry_click">Reservation Enquiry <span aria-hidden="true">↗</span></a>}{site.whatsappNumber && <a class="text-cta" href={`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" data-analytics-event="whatsapp_click">WhatsApp <span aria-hidden="true">↗</span></a>}</div>
+    </div>
+    {showExteriorImage && <div class="visit-romix__image"><ResponsiveImage assetId="restaurant-exterior-01" sizes="(min-width: 900px) 52vw, 100vw" /></div>}
+  </section>
+  <LocateUs />
+</main>
+<script>
+  const carousel = document.querySelector<HTMLElement>("[data-hero-carousel]");
+  carousel?.querySelectorAll<HTMLImageElement>(".home-hero__image img").forEach((image) => {
+    const hideImage = () => {
+      console.error("Could not load the homepage hero image; showing the dark background.");
+      image.closest("picture")?.remove();
+    };
+    image.addEventListener("error", hideImage);
+    if (image.complete && !image.naturalWidth) hideImage();
+  });
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>("[data-hero-slide]")];
+    const controls = carousel.querySelector<HTMLElement>(".home-hero__controls");
+    const count = carousel.querySelector<HTMLElement>("[data-hero-count]");
+    const pauseButton = carousel.querySelector<HTMLButtonElement>("[data-hero-pause]");
+    if (slides.length > 1 && controls && pauseButton) {
+      controls.hidden = false;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeIndex = 0;
+      let paused = false;
+      let hovered = false;
+      let focused = false;
+      let timer: number | undefined;
+      const updatePauseButton = () => {
+        pauseButton.hidden = reducedMotion.matches;
+        pauseButton.textContent = paused ? "Play" : "Pause";
+        pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      };
+      const showSlide = (index: number) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.dataset.active = String(slideIndex === activeIndex);
+          slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
+        });
+        if (count) count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      };
+      const schedule = () => {
+        window.clearTimeout(timer);
+        if (!paused && !hovered && !focused && !document.hidden && !reducedMotion.matches) {
+          timer = window.setTimeout(() => { showSlide(activeIndex + 1); schedule(); }, 7000);
+        }
+      };
+      const navigate = (direction: number) => {
+        paused = true;
+        showSlide(activeIndex + direction);
+        updatePauseButton();
+        schedule();
+      };
+      carousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => navigate(-1));
+      carousel.querySelector("[data-hero-next]")?.addEventListener("click", () => navigate(1));
+      pauseButton.addEventListener("click", () => { paused = !paused; updatePauseButton(); schedule(); });
+      carousel.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovered = true; schedule(); } });
+      carousel.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") { hovered = false; schedule(); } });
+      carousel.addEventListener("focusin", () => { focused = true; schedule(); });
+      carousel.addEventListener("focusout", (event) => { if (!(event.relatedTarget instanceof Node) || !carousel.contains(event.relatedTarget)) { focused = false; schedule(); } });
+      document.addEventListener("visibilitychange", schedule);
+      reducedMotion.addEventListener("change", () => { updatePauseButton(); schedule(); });
+      updatePauseButton();
+      schedule();
+    }
+  }
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.12 });
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((section) => {
+      section.classList.add("will-reveal");
+      revealObserver.observe(section);
+    });
+  }
+</script>
+</BaseLayout>

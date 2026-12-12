@@ -1,0 +1,25 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+!.env.example
+npm-debug.log*
+__pycache__/
+*.py[cod]
+
+# Raw reference material stays local unless explicitly approved.
+/reference/**
+/public-release/
+!/reference/
+!/reference/images/
+!/reference/images/.gitkeep
+!/reference/generated/
+!/reference/generated/.gitkeep
+!/reference/extracted/
+!/reference/extracted/.gitkeep
+!/reference/reports/
+!/reference/reports/asset-contact-sheet.jpg
+!/reference/reports/asset-status.csv

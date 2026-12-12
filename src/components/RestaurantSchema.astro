@@ -1,0 +1,34 @@
+---
+import manifest from "../data/image-manifest.json";
+import { canonicalSiteUrl, site } from "../config/site";
+const logo = manifest.assets.find((asset) => asset.assetId === "romix-logo");
+const logoUrl = logo && !logo.isPlaceholder && logo.approvalStatus === "approved"
+  ? new URL(`/${logo.outputPath.replace(/^public\//, "")}`, canonicalSiteUrl ? `${canonicalSiteUrl}/` : Astro.url.origin).toString()
+  : undefined;
+const profiles = [site.facebookUrl, site.instagramUrl, site.youtubeUrl, site.whatsappNumber ? `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}` : "", site.googleBusinessProfileUrl].filter(Boolean);
+const address = site.addressLine1 ? {
+  "@type": "PostalAddress",
+  streetAddress: [site.addressLine1, site.addressLine2, site.locality].filter(Boolean).join(", "),
+  ...(site.city && { addressLocality: site.city }),
+  ...(site.state && { addressRegion: site.state }),
+  ...(site.postalCode && { postalCode: site.postalCode }),
+  ...(site.countryCode && { addressCountry: site.countryCode }),
+} : undefined;
+const restaurant = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": site.restaurantName,
+  ...(site.websiteUrl && { url: site.websiteUrl }),
+  ...(canonicalSiteUrl && { "@id": `${canonicalSiteUrl}/#restaurant` }),
+  ...(address && { address }),
+  ...(site.telephone && { telephone: site.telephone }),
+  ...(site.googleMapsLocationUrl && { hasMap: site.googleMapsLocationUrl }),
+  ...(site.cuisine.length && { servesCuisine: site.cuisine }),
+  ...(site.structuredOpeningHours.length && { openingHoursSpecification: site.structuredOpeningHours.map((entry) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: entry.days.map((day) => `https://schema.org/${day}`), opens: entry.opens, closes: entry.closes })) }),
+  ...(logoUrl && { logo: logoUrl }),
+  ...(canonicalSiteUrl && { menu: `${canonicalSiteUrl}/menu/` }),
+  ...(profiles.length && { sameAs: profiles }),
+};
+const jsonLd = JSON.stringify(restaurant).replace(/</g, "\\u003c");
+---
+{site.seo.structuredDataEnabled && <script type="application/ld+json" set:html={jsonLd} />}

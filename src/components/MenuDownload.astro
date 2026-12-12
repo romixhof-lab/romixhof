@@ -1,0 +1,5 @@
+---
+interface Props { href?: string; available?: boolean }
+const { href = "/menus/romix-menu.pdf", available = true } = Astro.props;
+---
+{available && href ? <a class="gold-button" href={href} download data-analytics-event="menu_pdf_download">Download Complete Menu</a> : <p class="menu-download-pending" aria-disabled="true">A verified complete menu PDF is not available yet.</p>}

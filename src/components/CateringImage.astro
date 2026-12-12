@@ -1,0 +1,16 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import manifest from "../data/image-manifest.json";
+import { isPublicRelease } from "../config/site";
+interface Props { assetId: string; mobileAssetId?: string; priority?: boolean; sizes?: string; }
+const { assetId, mobileAssetId, priority = false, sizes } = Astro.props;
+const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+const mobile = mobileAssetId ? manifest.assets.find((entry) => entry.assetId === mobileAssetId) : undefined;
+if (!asset || (mobileAssetId && !mobile)) throw new Error(`Missing catering image slot: ${assetId}`);
+const available = (image: typeof asset) => !isPublicRelease || (image.sourceType !== "synthetic" && !image.isPlaceholder && image.approvalStatus === "approved" && image.assetStatus === "approved");
+const mobileId = mobile && available(mobile) ? mobileAssetId : undefined;
+---
+<div class="catering-image">
+  {available(asset) && <ResponsiveImage assetId={assetId} mobileAssetId={mobileId} priority={priority} sizes={sizes} />}
+  {!isPublicRelease && (asset.sourceType === "synthetic" || (mobileId && mobile?.sourceType === "synthetic")) && <span class="catering-image__label">Illustration</span>}
+</div>

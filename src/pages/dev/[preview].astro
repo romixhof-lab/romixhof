@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import manifest from "../../data/image-manifest.json";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: "assets" } }] : [];
+}
+
+const assets = manifest.assets;
+const categories = [...new Set(assets.map((asset) => asset.category))];
+const placeholderCount = assets.filter((asset) => asset.isPlaceholder).length;
+const actualCount = assets.length - placeholderCount;
+const approvedCount = assets.filter((asset) => asset.approvalStatus === "approved" && !asset.isPlaceholder).length;
+const pendingCount = assets.filter((asset) => asset.approvalStatus === "pending" && !asset.isPlaceholder).length;
+const completion = assets.length ? Math.round((approvedCount / assets.length) * 100) : 0;
+const publicUrl = (outputPath: string) => `/${outputPath.replace(/^public\//, "")}`;
+const fileSize = (bytes: number) => bytes ? `${(bytes / 1024).toFixed(1)} KB` : "—";
+---
+
+<BaseLayout title="Development asset library | Romix" description="Development-only review of Romix image slots and placeholder status.">
+  <main class="assets-page">
+    <header class="assets-header">
+      <p class="assets-eyebrow">ROMIX · HOUSE OF FLAVOURS</p>
+      <h1 class="assets-title">Development Asset Library</h1>
+      <p class="assets-summary">Synthetic illustrations show the permanent image slots and dimensions. They are development placeholders, not photographs of Romix.</p>
+      <section class="assets-metrics" aria-label="Asset library summary">
+        <div class="assets-metric"><strong>{assets.length}</strong><span>Total image slots</span></div>
+        <div class="assets-metric"><strong>{placeholderCount}</strong><span>Placeholders</span></div>
+        <div class="assets-metric"><strong>{actualCount}</strong><span>Actual photographs</span></div>
+        <div class="assets-metric"><strong>{approvedCount}</strong><span>Approved images</span></div>
+        <div class="assets-metric"><strong>{pendingCount}</strong><span>Pending approval</span></div>
+        <div class="assets-metric"><strong>{completion}%</strong><span>Approved completion</span></div>
+      </section>
+      <nav class="assets-filters" aria-label="Filter image slots">
+        <button class="assets-filter" type="button" data-asset-filter="all" aria-pressed="true">All</button>
+        <button class="assets-filter" type="button" data-asset-filter="placeholder" aria-pressed="false">Placeholders</button>
+        <button class="assets-filter" type="button" data-asset-filter="actual" aria-pressed="false">Actual photographs</button>
+        <button class="assets-filter" type="button" data-asset-filter="pending" aria-pressed="false">Pending approval</button>
+        <button class="assets-filter" type="button" data-asset-filter="approved" aria-pressed="false">Approved</button>
+      </nav>
+    </header>
+
+    {categories.map((category) => (
+      <section class="assets-group" aria-labelledby={`group-${category}`}>
+        <h2 id={`group-${category}`}>{category.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase())}</h2>
+        <div class="assets-grid">
+          {assets.filter((asset) => asset.category === category).map((asset) => (
+            <article
+              class="asset-card"
+              data-asset-card
+              data-placeholder={String(asset.isPlaceholder)}
+              data-actual={String(!asset.isPlaceholder)}
+              data-pending={String(asset.approvalStatus === "pending")}
+              data-approved={String(asset.approvalStatus === "approved" && !asset.isPlaceholder)}
+            >
+              <img src={publicUrl(asset.outputPath)} alt={asset.altText} loading="lazy" width={asset.width} height={asset.height} />
+              <div class="asset-card__body">
+                <h3>{asset.title}</h3>
+                <code>{asset.expectedFilename}</code>
+                <p>{asset.width} × {asset.height} · {asset.aspectRatio}<br />File size: {fileSize(asset.fileSizeBytes)}<br />Replacement source: {asset.sourceFilename}</p>
+                <span class="asset-badge">{asset.isPlaceholder ? "Placeholder" : asset.assetStatus}</span>
+                <span class="asset-badge">{asset.approvalStatus}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+  <script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-asset-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-asset-card]");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.assetFilter ?? "all";
+        filterButtons.forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
+        cards.forEach((card) => {
+          const show = filter === "all" || card.dataset[filter] === "true";
+          card.hidden = !show;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

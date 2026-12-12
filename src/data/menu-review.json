@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "sourcePdf": "reference/Romix Menu Revised.pdf",
+  "sourcePdfFound": true,
+  "sourcePdfPageCount": 11,
+  "textExtraction": "No embedded text; menu data manually transcribed from scanned page artwork.",
+  "reviewStatus": "manual-review-required",
+  "verifiedDishCount": 121,
+  "transcribedMenuItemCount": 107,
+  "lunchComboCount": 11,
+  "bulkOrderCount": 5,
+  "signatureEntryCount": 6,
+  "pricingVariantLabelsFound": [
+    "100 Pax",
+    "30-35 Pax",
+    "50 Pax",
+    "Boneless",
+    "Butter",
+    "Chicken",
+    "Chicken (+Egg)",
+    "Dry",
+    "Egg",
+    "Family",
+    "Full",
+    "Half",
+    "Haralia",
+    "In Sauce",
+    "Jumbo",
+    "MRP",
+    "Malai",
+    "Mushroom",
+    "Mutton",
+    "Normal",
+    "Paneer",
+    "Per kilogram",
+    "Plain",
+    "Prawns",
+    "Single",
+    "Tikka",
+    "Veg",
+    "With Bone",
+    "Zafaran"
+  ],
+  "unavailablePriceCells": "Stored as null with availability=unavailable; never coerced to zero.",
+  "itemsNeedingManualReview": [
+    {
+      "id": "starters-65-source-item-name-unclear",
+      "name": "“65” — source item name unclear",
+      "category": "starters",
+      "page": 3,
+      "reason": "The printed row label is only partially legible; manually verify the dish name against the original artwork."
+    },
+    {
+      "id": "starters-ghee-roast",
+      "name": "Ghee Roast",
+      "category": "starters",
+      "page": 3,
+      "reason": "PDF row alignment for the Mutton option needs a final visual check."
+    },
+    {
+      "id": "desserts-gulab-jamun",
+      "name": "Gulab Jamun",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "desserts-zafrani-rasgulla",
+      "name": "Zafrani Rasgulla",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "desserts-rasmalai",
+      "name": "Rasmalai",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "desserts-amul-2-scoop-ice-cream",
+      "name": "Amul 2 Scoop Ice Cream",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Select from: Chocolate, Butter Scotch & Strawberry."
+    },
+    {
+      "id": "desserts-1-gulab-jamun-1-scoop-vanilla-ice-cream",
+      "name": "1 Gulab Jamun + 1 Scoop Vanilla Ice Cream",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "desserts-romix-special-apricot-delight",
+      "name": "Romix Special Apricot Delight",
+      "category": "desserts",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "add-ons-extra-biryani-rice",
+      "name": "Extra Biryani Rice",
+      "category": "add-ons",
+      "page": 8,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-virgin-mojito",
+      "name": "Virgin Mojito",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "The PDF prints these as “Virgin Mojito / Strawberry / Green Apple *”; verify whether all are zero-proof mojito variants and what the asterisk denotes."
+    },
+    {
+      "id": "mojitos-and-beverages-strawberry-mojito",
+      "name": "Strawberry Mojito",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "The PDF prints these as “Virgin Mojito / Strawberry / Green Apple *”; verify whether all are zero-proof mojito variants and what the asterisk denotes."
+    },
+    {
+      "id": "mojitos-and-beverages-green-apple-mojito",
+      "name": "Green Apple Mojito",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "The PDF prints these as “Virgin Mojito / Strawberry / Green Apple *”; verify whether all are zero-proof mojito variants and what the asterisk denotes."
+    },
+    {
+      "id": "mojitos-and-beverages-blue-angle-watermelon-mojito",
+      "name": "Blue Angle / Watermelon Mojito",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Transcribed spelling “Blue Angle” from the PDF; verify intended name."
+    },
+    {
+      "id": "mojitos-and-beverages-melon-mojito",
+      "name": "Melon Mojito",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-chaska-orange",
+      "name": "Chaska Orange",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-chilli-guava",
+      "name": "Chilli Guava",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-fresh-lime-soda-water",
+      "name": "Fresh Lime Soda/Water",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-masala-butter-milk",
+      "name": "Masala Butter Milk",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "PDF description: Green Chilly, Ginger, Coriander and Jeera."
+    },
+    {
+      "id": "mojitos-and-beverages-sweet-lassi",
+      "name": "Sweet Lassi",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "mojitos-and-beverages-cool-drink-and-water-bottle",
+      "name": "Cool Drink & Water Bottle",
+      "category": "mojitos-and-beverages",
+      "page": 9,
+      "reason": "The menu specifies “On MRP”; no fixed price is shown."
+    },
+    {
+      "id": "bulk-zafaran-dawat-style-chicken-handi-with-raita-mirchi-ka-salan",
+      "name": "Zafaran Dawat Style Chicken Handi with Raita + Mirchi Ka Salan",
+      "category": "bulk-orders",
+      "page": 10,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "bulk-zafaran-dawat-style-mutton-handi-with-raita-mirchi-ka-salan",
+      "name": "Zafaran Dawat Style Mutton Handi with Raita + Mirchi Ka Salan",
+      "category": "bulk-orders",
+      "page": 10,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "bulk-kaddu-ki-keer",
+      "name": "Kaddu Ki Keer",
+      "category": "bulk-orders",
+      "page": 10,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "bulk-qubani-ka-meetha",
+      "name": "Qubani Ka Meetha",
+      "category": "bulk-orders",
+      "page": 10,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "bulk-double-ka-meetha",
+      "name": "Double Ka Meetha",
+      "category": "bulk-orders",
+      "page": 10,
+      "reason": "Dietary classification requires verification."
+    },
+    {
+      "id": "signature-paneer-pasanda",
+      "name": "Unique Paneer Pasanda",
+      "category": "indian-main-course",
+      "page": null,
+      "reason": "Not found in the supplied PDF; retained from the earlier site brief for manual availability and price verification."
+    },
+    {
+      "id": "signature-tandoori-specialities",
+      "name": "Tandoori Specialities",
+      "category": "tandoori-starters",
+      "page": null,
+      "reason": "Category-level phrase from the site brief; not a separately priced menu item in the supplied PDF."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "page": 7,
+      "text": "Lunch service Monday-Friday, 12 Noon to 3 PM (IST), one person; ₹20 additional for parcel orders; fountain drinks dine-in only."
+    },
+    {
+      "page": 9,
+      "text": "Cool Drink & Water Bottle listed as On MRP, not a fixed price."
+    }
+  ],
+  "dietaryReviewSummary": "Vegetarian/non-vegetarian labels transcribed from printed menu columns where shown. Ingredients within combinations, beverages, add-ons, and rows without dietary markers need manual review.",
+  "manualReview": [
+    "Check source name and values for the clipped “65” starter row (page 3).",
+    "Check alignment and category assignment for Ghee Roast Mutton pricing (page 3).",
+    "Confirm the printed “Blue Angle” wording and Virgin Mojito asterisk (page 9).",
+    "Confirm identical “Dum Ka Chicken” wording in both lunch biryani combos (page 7).",
+    "Confirm Paneer Pasanda availability and price; it is absent from the PDF.",
+    "Confirm whether Tandoori Specialities should be a priced signature dish; PDF lists tandoori items by preparation."
+  ],
+  "verifiedRegularMenuItemCount": 105,
+  "missingPrices": [
+    {
+      "itemId": "soups-manchow",
+      "item": "Manchow",
+      "variant": "Mutton",
+      "page": 2
+    },
+    {
+      "itemId": "soups-hot-and-sour",
+      "item": "Hot & Sour",
+      "variant": "Mutton",
+      "page": 2
+    },
+    {
+      "itemId": "soups-lemon-coriander",
+      "item": "Lemon Coriander",
+      "variant": "Mutton",
+      "page": 2
+    },
+    {
+      "itemId": "soups-sweet-corn",
+      "item": "Sweet Corn",
+      "variant": "Mutton",
+      "page": 2
+    },
+    {
+      "itemId": "indian-main-course-chicken-tikka-masala",
+      "item": "Chicken Tikka Masala",
+      "variant": "With Bone",
+      "page": 4
+    },
+    {
+      "itemId": "indian-main-course-chicken-nilgiri",
+      "item": "Chicken Nilgiri",
+      "variant": "With Bone",
+      "page": 4
+    },
+    {
+      "itemId": "indian-main-course-methi-chicken",
+      "item": "Methi Chicken",
+      "variant": "With Bone",
+      "page": 4
+    },
+    {
+      "itemId": "indian-main-course-achari-chicken",
+      "item": "Achari Chicken",
+      "variant": "With Bone",
+      "page": 4
+    },
+    {
+      "itemId": "biryani-veg-pulao",
+      "item": "Veg Pulao",
+      "variant": "Single",
+      "page": 6
+    },
+    {
+      "itemId": "biryani-veg-pulao",
+      "item": "Veg Pulao",
+      "variant": "Jumbo",
+      "page": 6
+    },
+    {
+      "itemId": "breads-garlic-naan",
+      "item": "Garlic Naan",
+      "variant": "Plain",
+      "page": 6
+    }
+  ],
+  "sourcePageRanges": {
+    "promises": 1,
+    "soupsAndTandooriStarters": 2,
+    "starters": 3,
+    "indianMainCourse": 4,
+    "chinese": 5,
+    "biryaniAndBreads": 6,
+    "lunchCombos": 7,
+    "dessertsAndAddOns": 8,
+    "beverages": 9,
+    "bulkOrders": 10,
+    "backCover": 11
+  }
+}

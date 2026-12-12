@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+import PageHero from "./PageHero.astro";
+interface Props { kind: "privacy" | "terms"; }
+const { kind } = Astro.props;
+const privacy = kind === "privacy";
+const title = privacy ? "Privacy" : "Terms of Use";
+---
+<BaseLayout title={`${title} | ROMIX`} description={`${title} information for the Romix website.`} noIndex={!site.seo.legalPagesApproved}>
+  <main id="main-content"><PageHero title={title} eyebrow="IMPORTANT INFORMATION" description={`${title} information for the Romix website.`} assetId="banner-contact" breadcrumbs={[{ label: title }]} compact />
+    <article class="legal-content content-wrap">
+      <h2>{privacy ? "Privacy information" : "Terms of use"}</h2>
+      <p>{privacy ? "Enquiry forms on this website prepare a message on your device. Customer details are not stored by the website. If you choose to open WhatsApp, you control whether that message is sent." : "Website information, menu availability and enquiry responses remain subject to confirmation by the Romix team."}</p>
+      <p>Please contact the restaurant through a confirmed channel for any questions about these details.</p>
+    </article>
+  </main>
+</BaseLayout>

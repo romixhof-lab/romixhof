@@ -1,0 +1,12 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import manifest from "../data/image-manifest.json";
+import { isPublicRelease } from "../config/site";
+interface Props { title: string; eyebrow?: string; assetId: string; mobileAssetId?: string; breadcrumbs?: readonly { label: string; href?: string }[]; compact?: boolean; description?: string }
+const { title, eyebrow, assetId, mobileAssetId, breadcrumbs = [], compact = false, description } = Astro.props;
+const image = manifest.assets.find((entry) => entry.assetId === assetId);
+if (!image) throw new Error(`Image manifest does not contain assetId: ${assetId}`);
+const showImage = !isPublicRelease || (!image.isPlaceholder && image.approvalStatus === "approved");
+---
+<section class:list={["page-hero", compact && "page-hero--compact", !showImage && "page-hero--no-image"]}>{showImage && <ResponsiveImage assetId={assetId} mobileAssetId={mobileAssetId} priority sizes="100vw" class="page-hero__image" />}<div class="page-hero__shade"></div><div class="page-hero__content">{breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}{eyebrow && <p class="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description && <p class="page-hero__description">{description}</p>}</div></section>

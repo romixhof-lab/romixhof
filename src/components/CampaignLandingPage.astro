@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import GoldButton from "./GoldButton.astro";
+import type { CampaignLandingPage as Campaign } from "../data/campaigns";
+interface Props { campaign: Campaign }
+const { campaign } = Astro.props;
+const preview = campaign.approval !== "approved";
+---
+<BaseLayout title={`${campaign.title} | ROMIX`} description={campaign.summary}>
+  <main id="main-content">
+    <PageHero title={campaign.title} eyebrow={preview ? "COMING SOON" : "ROMIX · HOUSE OF FLAVOURS"} description={campaign.summary} assetId={campaign.assetId} breadcrumbs={[{ label: "Offers", href: "/offers/" }, { label: campaign.title }]} compact />
+    <section class="service-section content-wrap campaign-landing">
+      <p>{campaign.summary}</p>
+      {preview && <p class="contact-pending">Full details will be announced when this offer becomes available.</p>}
+      {!preview && <GoldButton href="/menu/" variant="solid">Explore the Menu</GoldButton>}
+    </section>
+  </main>
+</BaseLayout>

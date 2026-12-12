@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { site } from "../config/site";
+import { campaignLandingPages } from "../data/campaigns";
+interface Props { kind: "order" | "offers"; titleOverride?: string; descriptionOverride?: string; }
+const { kind, titleOverride, descriptionOverride } = Astro.props;
+const configs = {
+  order: { title: "Order from Romix", eyebrow: "ROMIX AT HOME", description: "Choose a confirmed way to enjoy Romix beyond the dining room.", hero: "banner-order" },
+  offers: { title: "Romix Offers", eyebrow: "SOMETHING TO LOOK FORWARD TO", description: "Future Romix offers will appear here after approval.", hero: "banner-menu" },
+} as const;
+const page = { ...configs[kind], ...(titleOverride && { title: titleOverride }), ...(descriptionOverride && { description: descriptionOverride }) };
+const channels = [
+  { name: "Swiggy", href: site.swiggyUrl }, { name: "Zomato", href: site.zomatoUrl },
+  { name: "WhatsApp", href: site.whatsappNumber ? `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}` : "" },
+  { name: "Call restaurant", href: site.telephone ? `tel:${site.telephone}` : "" },
+];
+---
+<BaseLayout title={`${page.title} | ROMIX`} description={page.description}>
+  <main id="main-content">
+    <PageHero title={page.title} eyebrow={page.eyebrow} description={page.description} assetId={page.hero} breadcrumbs={[{ label: page.title }]} compact />
+    {kind === "order" && <section class="service-section content-wrap"><div class="order-channel-grid">{channels.map((channel) => channel.href ? <a class="order-channel" href={channel.href} target={channel.href.startsWith("https:") ? "_blank" : undefined} rel={channel.href.startsWith("https:") ? "noreferrer" : undefined} data-analytics-event={channel.name === "WhatsApp" ? "whatsapp_click" : channel.name === "Call restaurant" ? "call_click" : "order_platform_click"} data-analytics-platform={channel.name.toLowerCase().replaceAll(" ", "-")}><span>{channel.name}</span><span aria-hidden="true">↗</span></a> : <div class="order-channel order-channel--disabled" aria-disabled="true"><span>{channel.name}</span><small>Coming soon</small></div>)}</div></section>}
+    {kind === "offers" && <section class="service-section content-wrap">{campaignLandingPages.length > 0 && <div class="offer-preview-grid">{campaignLandingPages.map((campaign) => <article><a href={`/offers/${campaign.slug}/`}><div class="offer-preview-image"><ResponsiveImage assetId={campaign.assetId} sizes="(min-width: 800px) 50vw, 100vw" /></div><p class="eyebrow">COMING SOON</p><h2>{campaign.title}</h2></a><p>{campaign.summary}</p></article>)}</div>}</section>}
+  </main>
+</BaseLayout>

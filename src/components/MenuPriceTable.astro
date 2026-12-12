@@ -1,0 +1,7 @@
+---
+import type { MenuItemData } from "../types/menu";
+interface Props { item: MenuItemData }
+const { item } = Astro.props;
+const rows = item.priceVariants.length ? item.priceVariants : item.price !== null || item.priceDisplay ? [{ label: "Price", price: item.price, priceDisplay: item.priceDisplay, servingQuantity: item.servingQuantity, availability: item.availability, verificationStatus: item.verificationStatus }] : [];
+---
+{rows.length > 0 ? <div class="menu-price-table-wrap"><table class="menu-price-table"><thead><tr><th scope="col">Option</th><th scope="col">Serving</th><th scope="col">Price</th></tr></thead><tbody>{rows.map((variant) => <tr><th scope="row">{variant.label}</th><td data-label="Serving">{variant.servingQuantity ?? "—"}</td><td data-label="Price">{variant.price !== null ? `₹${variant.price}` : variant.priceDisplay ?? (variant.availability === "unavailable" ? "Not listed" : "To be confirmed")}{item.currency === "INR" && variant.price !== null && <span class="currency-note"> INR</span>}</td></tr>)}</tbody></table></div> : <p class="menu-price-pending">Price to be confirmed from the Romix menu.</p>}

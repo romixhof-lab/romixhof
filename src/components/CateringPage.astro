@@ -1,0 +1,190 @@
+---
+import { Check, ClipboardList, CookingPot, FileText, Leaf, Package, PartyPopper, Phone, Users, UtensilsCrossed } from "@lucide/astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CateringImage from "./CateringImage.astro";
+import CateringEnquiry from "./CateringEnquiry.astro";
+import { canonicalSiteUrl, site } from "../config/site";
+import { cateringCards, cateringFaqs } from "../data/catering";
+const title = "Catering Services in Hyderabad | Corporate Lunch Boxes & Biryani Handi | Romix";
+const description = "Romix House of Flavours offers vegetarian and non-vegetarian catering in Hyderabad for 10 to 1,000 guests, corporate lunch boxes, customised food packets and Biryani Handi orders from 25 guests.";
+const canonicalOrigin = canonicalSiteUrl || site.websiteUrl;
+const canonical = canonicalOrigin ? new URL("/catering", canonicalOrigin).toString() : undefined;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Romix Catering Services",
+  serviceType: "Catering",
+  description,
+  provider: {
+    "@type": "Restaurant",
+    name: site.restaurantName,
+    telephone: site.telephone,
+    url: site.websiteUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: [site.addressLine1, site.addressLine2, site.locality].filter(Boolean).join(", "),
+      addressLocality: site.city,
+      addressRegion: site.state,
+      postalCode: site.postalCode,
+      addressCountry: site.countryCode,
+    },
+  },
+};
+const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
+const benefits = ["Vegetarian and non-vegetarian meal options", "Individually packed lunch boxes", "Menus customised to your requirements", "One-time and recurring meal enquiries", "Bulk ordering options", "Flexible menu combinations"];
+const steps = [
+  { title: "Share Your Requirements", text: "Tell us about your occasion, guest count, preferred date and food preferences.", Icon: ClipboardList },
+  { title: "Customise Your Menu", text: "Discuss your preferred dishes, meal combinations and serving or packaging requirements.", Icon: UtensilsCrossed },
+  { title: "Receive Your Quote", text: "Our team will discuss availability, pricing and arrangements based on your requirements.", Icon: FileText },
+  { title: "Confirm & Celebrate", text: "Confirm the arrangements directly with our catering team and enjoy the flavours of Romix.", Icon: PartyPopper },
+];
+---
+<BaseLayout title={title} description={description} canonicalUrl={canonical} structuredData>
+  <main id="main-content" class="catering-page">
+    {site.seo.structuredDataEnabled && <script type="application/ld+json" set:html={jsonLd} />}
+    <section class="catering-hero" aria-labelledby="catering-title">
+      <CateringImage assetId="catering-hero-desktop" mobileAssetId="catering-hero-mobile" priority sizes="100vw" />
+      <div class="catering-hero__shade"></div>
+      <div class="content-wrap catering-hero__content">
+        <p class="eyebrow">ROMIX CATERING SERVICES</p>
+        <h1 id="catering-title">Every Occasion.<br />Every Flavour.</h1>
+        <p>From intimate gatherings to grand celebrations, experience exceptional vegetarian and non-vegetarian catering, thoughtfully prepared for 10 to 1,000 guests.</p>
+        <div class="catering-actions"><a class="gold-button gold-button--solid" href="#catering-enquiry">Request a Catering Quote</a><a class="gold-button" href={`tel:${site.telephone}`}>Call Our Catering Team · {site.displayPhone}</a></div>
+      </div>
+    </section>
+    <section class="catering-glance" aria-label="Catering at a glance"><div class="content-wrap catering-glance__grid">
+      <div><Users aria-hidden="true" /><strong>10–1,000 Guests</strong></div>
+      <div><Leaf aria-hidden="true" /><strong>Vegetarian &amp; Non-Vegetarian</strong></div>
+      <div><Package aria-hidden="true" /><strong>Customised Food Packets</strong></div>
+      <div><CookingPot aria-hidden="true" /><strong>Biryani Handi – 25+ Guests</strong></div>
+    </div></section>
+    <section class="catering-section catering-services content-wrap" aria-labelledby="catering-services-title">
+      <div class="catering-heading"><p class="eyebrow">CATERING SERVICES IN HYDERABAD</p><h2 id="catering-services-title">Exceptional Food for Every Occasion</h2><p>Whether you are planning a corporate lunch, a family celebration or a large gathering, Romix brings together delicious food and flexible catering options tailored to your requirements.</p></div>
+      <div class="catering-cards">{cateringCards.map((card) => <article class="catering-card">
+        <CateringImage assetId={card.image} sizes="(min-width: 1200px) 25vw, (min-width: 680px) 50vw, 100vw" />
+        <div class="catering-card__body">{card.label && <span class="catering-card__label">{card.label}</span>}<h3>{card.title}</h3><p>{card.description}</p><p class="catering-card__suitable">Suitable for</p><ul>{card.occasions.map((occasion) => <li>{occasion}</li>)}</ul><a href="#catering-enquiry" data-catering-service={card.service} class="catering-text-link">{card.cta} <span aria-hidden="true">↗</span></a></div>
+      </article>)}</div>
+    </section>
+    <section class="catering-feature catering-feature--light" aria-labelledby="corporate-title"><div class="content-wrap catering-feature__grid">
+      <CateringImage assetId="catering-corporate-special" sizes="(min-width: 800px) 50vw, 100vw" />
+      <div class="catering-feature__copy"><p class="eyebrow">OUR CORPORATE SPECIALTY</p><h2 id="corporate-title">Great Food. Productive Teams.</h2><h3>Specially curated corporate lunch boxes by Romix.</h3><p>From team lunches to business meetings and corporate events, our customised meal boxes bring variety, convenience and delicious flavours to your workplace.</p><ul class="catering-checks">{benefits.map((benefit) => <li><Check size={18} aria-hidden="true" />{benefit}</li>)}</ul><a class="gold-button gold-button--solid" href="#catering-enquiry" data-catering-service="Special Corporate Lunch Boxes">Discuss Your Corporate Meal Requirements</a></div>
+    </div></section>
+    <section class="catering-feature catering-feature--dark" aria-labelledby="handi-title"><div class="content-wrap catering-feature__grid">
+      <CateringImage assetId="catering-special-biryani-handi" sizes="(min-width: 800px) 50vw, 100vw" />
+      <div class="catering-feature__copy"><p class="eyebrow">FOR SHARING, BY THE HANDI</p><h2 id="handi-title">Big Celebrations Deserve a Big Handi.</h2><h3>Romix Special Biryani Handi – Starting from 25 Guests</h3><p>Make your celebrations memorable with flavourful, aromatic biryani prepared in bulk for family gatherings, office celebrations and special occasions.</p><ul class="catering-checks">{["Chicken Biryani", "Boneless Mutton Biryani", "Starting from 25 guests", "Quantity and menu customisation enquiries"].map((item) => <li><Check size={18} aria-hidden="true" />{item}</li>)}</ul><p>Menu options are subject to confirmation.</p><a class="gold-button gold-button--solid" href="#catering-enquiry" data-catering-service="Biryani Handi">Enquire for Biryani Handi</a></div>
+    </div></section>
+    <section class="catering-section content-wrap" aria-labelledby="spread-title">
+      <div class="catering-heading"><p class="eyebrow">A MENU FOR EVERY TABLE</p><h2 id="spread-title">Vegetarian &amp; Non-Vegetarian Catering</h2><p>Catering menu availability and combinations can be customised upon enquiry.</p></div>
+      <div class="catering-spreads">
+        <article><CateringImage assetId="catering-vegetarian-spread" sizes="(min-width: 800px) 50vw, 100vw" /><h3>Vegetarian Delights</h3><p>Discover a delicious range of vegetarian starters, rich curries, rice preparations, breads and desserts, including our signature Paneer Pasanda.</p></article>
+        <article><CateringImage assetId="catering-non-vegetarian-spread" sizes="(min-width: 800px) 50vw, 100vw" /><h3>Non-Vegetarian Specialties</h3><p>Enjoy flavourful non-vegetarian starters, authentic biryanis, rich gravies and signature Romix preparations, including Chicken Biryani, Boneless Mutton Biryani and Marag.</p></article>
+      </div><div class="catering-center"><a class="gold-button" href="/menu/">Explore Our Restaurant Menu</a></div>
+    </section>
+    <section class="catering-section catering-process" aria-labelledby="process-title"><div class="content-wrap"><div class="catering-heading"><p class="eyebrow">FROM ENQUIRY TO OCCASION</p><h2 id="process-title">How It Works</h2></div><div class="catering-steps">{steps.map(({ title, text, Icon }, index) => <article><Icon size={28} aria-hidden="true" /><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <section id="catering-enquiry" class="catering-section content-wrap catering-enquiry-section" aria-labelledby="enquiry-title"><div><p class="eyebrow">TELL US ABOUT YOUR OCCASION</p><h2 id="enquiry-title">Let's Plan Something Delicious</h2><p>Share your catering requirements with us, and our team will help you plan the right menu and arrangements for your occasion.</p><p>Prefer to talk? <a href={`tel:${site.telephone}`}>{site.displayPhone}</a></p></div><CateringEnquiry /></section>
+    <section class="catering-section catering-faq" aria-labelledby="catering-faq-title"><div class="content-wrap"><div class="catering-heading"><p class="eyebrow">GOOD TO KNOW</p><h2 id="catering-faq-title">Frequently Asked Questions</h2></div><div class="catering-faq__list">{cateringFaqs.map(([question, answer]) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+    <section class="catering-final"><div class="content-wrap"><p class="eyebrow">LET'S GATHER</p><h2>Your Occasion. Our Flavours.</h2><p>From a small gathering to a celebration of 1,000 guests, let's create a delicious experience together.</p><a class="catering-final__phone" href={`tel:${site.telephone}`}>{site.displayPhone}</a><div class="catering-actions"><a class="gold-button gold-button--solid" href="#catering-enquiry">Request a Quote</a><a class="gold-button" href={`tel:${site.telephone}`}>Call Now</a><a class="gold-button" href="/#locate-us">Locate Us</a></div></div></section>
+    <nav class="catering-mobile-actions" aria-label="Catering quick actions"><a href={`tel:${site.telephone}`}><Phone size={18} aria-hidden="true" />Call Now</a><a href="#catering-enquiry">Get a Quote</a></nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .catering-page { --catering-light: #faf6ee; --catering-ink: #191714; --catering-gold: #c9a66b; color: var(--ivory); }
+  .catering-hero { position: relative; display: flex; align-items: center; min-height: 680px; padding: 9rem 0 5rem; overflow: hidden; background: #191714; }
+  .catering-hero > :global(.catering-image), .catering-hero__shade { position: absolute; inset: 0; }
+  .catering-hero__shade { background: linear-gradient(90deg, #080808e8, #08080899 58%, #08080866); pointer-events: none; }
+  .catering-hero__content { position: relative; z-index: 1; }
+  .catering-hero h1 { margin: 0; max-width: 750px; font: 400 clamp(3.2rem, 5.4vw, 5.8rem)/.98 var(--heading); }
+  .catering-hero__content > p:not(.eyebrow) { max-width: 610px; margin: 1.4rem 0 2rem; color: #f5f1e8; }
+  .catering-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .catering-glance { background: #211d18; }
+  .catering-glance__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-block: 1.6rem; }
+  .catering-glance__grid > div { display: flex; align-items: center; gap: .8rem; font-size: .85rem; }
+  .catering-glance svg, .catering-steps svg { flex: 0 0 auto; color: var(--catering-gold); }
+  .catering-section { padding-block: var(--section-space); }
+  .catering-heading { max-width: 740px; margin: 0 auto 2.5rem; text-align: center; }
+  .catering-heading h2, .catering-feature h2, .catering-enquiry-section h2, .catering-final h2 { margin: 0 0 1rem; font: 400 clamp(2.4rem, 4vw, 3.8rem)/1.05 var(--heading); }
+  .catering-heading > p:not(.eyebrow), .catering-enquiry-section > div > p:not(.eyebrow) { color: var(--muted); line-height: 1.75; }
+  .catering-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+  .catering-card { display: flex; min-width: 0; flex-direction: column; background: #191714; border: 1px solid var(--line); }
+  .catering-card > :global(.catering-image) { aspect-ratio: 4/3; }
+  .catering-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.35rem; }
+  .catering-card h3, .catering-spreads h3, .catering-steps h3 { margin: .4rem 0 .8rem; color: var(--champagne); font: 400 1.65rem/1.1 var(--heading); }
+  .catering-card p, .catering-card li, .catering-spreads p, .catering-steps p { color: var(--muted); font-size: .88rem; line-height: 1.65; }
+  .catering-card__label { align-self: flex-start; color: #191714; background: var(--catering-gold); padding: .2rem .55rem; font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .catering-card .catering-card__suitable { margin: .4rem 0; color: var(--ivory); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+  .catering-card ul { margin: 0 0 1.5rem; padding-left: 1.15rem; }
+  .catering-text-link { align-self: flex-start; margin-top: auto; color: var(--champagne); border-bottom: 1px solid var(--gold); font-size: .78rem; font-weight: 600; }
+  .catering-feature { padding-block: var(--section-space); }
+  .catering-feature--light { color: #191714; background: #faf6ee; }
+  .catering-feature--dark { background: #191714; }
+  .catering-feature__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .catering-feature__grid > :global(.catering-image) { aspect-ratio: 4/3; }
+  .catering-feature__copy h3 { font: 500 1.1rem/1.4 var(--body); }
+  .catering-feature__copy > p:not(.eyebrow) { line-height: 1.75; }
+  .catering-feature--light .eyebrow { color: #76582d; }
+  .catering-feature--light .catering-feature__copy > p:not(.eyebrow) { color: #51493f; }
+  .catering-feature--dark .catering-feature__copy > p:not(.eyebrow) { color: var(--muted); }
+  .catering-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; padding: 0; margin: 1.5rem 0 2rem; list-style: none; font-size: .9rem; }
+  .catering-checks li { display: flex; gap: .5rem; align-items: flex-start; }
+  .catering-checks svg { flex: 0 0 auto; color: #94723d; }
+  .catering-spreads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .catering-spreads :global(.catering-image) { aspect-ratio: 4/3; }
+  .catering-spreads h3 { margin-top: 1.25rem; font-size: 2rem; }
+  .catering-center { margin-top: 2rem; text-align: center; }
+  .catering-process { background: #211d18; }
+  .catering-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .catering-steps span { display: block; margin-top: .75rem; color: var(--catering-gold); font-size: .7rem; letter-spacing: .12em; }
+  .catering-enquiry-section { display: grid; grid-template-columns: .7fr 1.3fr; align-items: start; gap: clamp(2rem, 5vw, 5rem); scroll-margin-top: 7rem; }
+  .catering-enquiry-section > div a { color: var(--champagne); }
+  .catering-faq { background: #151411; }
+  .catering-faq__list { max-width: 820px; margin: auto; border-top: 1px solid var(--line); }
+  .catering-faq details { border-bottom: 1px solid var(--line); }
+  .catering-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; cursor: pointer; list-style: none; font-weight: 500; }
+  .catering-faq summary::-webkit-details-marker { display: none; }
+  .catering-faq summary span { color: var(--gold); font-size: 1.5rem; }
+  .catering-faq details[open] summary span { transform: rotate(45deg); }
+  .catering-faq details p { margin: 0 0 1.2rem; color: var(--muted); }
+  .catering-final { padding-block: var(--section-space); background: #211d18; text-align: center; }
+  .catering-final p:not(.eyebrow) { max-width: 650px; margin: 0 auto; color: var(--muted); }
+  .catering-final__phone { display: inline-block; margin: 1.3rem 0; color: var(--champagne); font-size: 1.25rem; }
+  .catering-final .catering-actions { justify-content: center; }
+  .catering-mobile-actions { display: none; }
+  :global(.catering-image) { position: relative; min-width: 0; overflow: hidden; background: #29231c; }
+  :global(.catering-image > .responsive-image) { position: absolute; inset: 0; }
+  :global(.catering-image__label) { position: absolute; z-index: 2; right: .6rem; bottom: .6rem; padding: .2rem .5rem; color: #f5f1e8; background: #080808d9; font-size: .65rem; }
+  :global(.catering-form) { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--line); background: #191714; }
+  :global(.catering-form__grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  :global(.catering-form label) { display: block; color: var(--ivory); font-size: .82rem; }
+  :global(.catering-form label span) { color: var(--champagne); }
+  :global(.catering-form input), :global(.catering-form select), :global(.catering-form textarea) { display: block; width: 100%; min-height: 48px; margin-top: .35rem; padding: .7rem; border: 1px solid #827253; border-radius: 0; color: var(--ivory); background: #0d0d0d; font: inherit; }
+  :global(.catering-form textarea) { resize: vertical; }
+  :global(.catering-form input:focus-visible), :global(.catering-form select:focus-visible), :global(.catering-form textarea:focus-visible) { outline: 2px solid var(--champagne); outline-offset: 2px; }
+  :global(.catering-form [aria-invalid="true"]) { border-color: #f4a49a; }
+  :global(.catering-form small) { display: block; color: var(--muted); font-size: .74rem; }
+  :global(.catering-form .catering-error:not(:empty)) { color: #f4a49a; }
+  :global(.catering-form__wide) { grid-column: 1/-1; }
+  :global(.catering-form > p) { color: var(--muted); font-size: .82rem; }
+  :global(.catering-form__actions) { display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 1100px) { .catering-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 800px) {
+    .catering-feature__grid, .catering-enquiry-section { grid-template-columns: 1fr; }
+    .catering-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catering-glance__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .catering-hero { min-height: 620px; padding: 7rem 0 3rem; }
+    .catering-hero h1 { font-size: clamp(3rem, 12vw, 4rem); }
+    .catering-hero__shade { background: #080808b3; }
+    .catering-hero .catering-actions a { width: 100%; }
+    .catering-cards, .catering-spreads, :global(.catering-form__grid) { grid-template-columns: 1fr; }
+    .catering-checks { grid-template-columns: 1fr; }
+    .catering-form__wide { grid-column: auto; }
+    .catering-mobile-actions { position: fixed; z-index: 45; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: #191714; border-top: 1px solid var(--line); }
+    .catering-mobile-actions a { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: .4rem; border: 1px solid var(--gold); color: var(--champagne); font-size: .75rem; font-weight: 600; text-transform: uppercase; }
+    .catering-mobile-actions a:last-child { color: #191714; background: var(--gold); }
+    :global(body:has(.catering-mobile-actions) .site-footer) { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+    :global(body:has(.catering-mobile-actions) .whatsapp-button) { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    .catering-enquiry-section { scroll-margin-top: 5rem; }
+  }
+</style>

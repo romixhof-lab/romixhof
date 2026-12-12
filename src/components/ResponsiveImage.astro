@@ -1,0 +1,22 @@
+---
+import manifest from "../data/image-manifest.json";
+interface Props { assetId: string; alt?: string; loading?: "eager" | "lazy"; priority?: boolean; class?: string; sizes?: string; mobileAssetId?: string; fit?: "cover" | "contain" }
+const { assetId, alt: altOverride, loading = "lazy", priority = false, class: className = "", sizes, mobileAssetId, fit = "cover" } = Astro.props;
+const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+if (!asset) throw new Error(`Image manifest does not contain assetId: ${assetId}`);
+const publicPath = (path: string) => `/${path.replace(/^public\//, "")}`;
+const versionedPath = (path: string, checksum: string) => `${publicPath(path)}?v=${encodeURIComponent(checksum)}`;
+const src = versionedPath(asset.outputPath, asset.checksum);
+const variants = [...asset.responsiveVariants].sort((a, b) => a.width - b.width);
+const srcset = variants.length ? variants.map((variant) => `${versionedPath(variant.outputPath, asset.checksum)} ${variant.width}w`).join(", ") : undefined;
+const alt = altOverride ?? (asset.isPlaceholder ? `${asset.title} visual` : asset.altText);
+const mobileAsset = mobileAssetId ? manifest.assets.find((entry) => entry.assetId === mobileAssetId) : undefined;
+if (mobileAssetId && !mobileAsset) throw new Error(`Image manifest does not contain mobile assetId: ${mobileAssetId}`);
+const mobileVariants = mobileAsset ? [...mobileAsset.responsiveVariants].sort((a, b) => a.width - b.width) : [];
+const mobileSrcset = mobileAsset && mobileVariants.length ? mobileVariants.map((variant) => `${versionedPath(variant.outputPath, mobileAsset.checksum)} ${variant.width}w`).join(", ") : undefined;
+const focal = asset.focalPoint ? `${asset.focalPoint.x * 100}% ${asset.focalPoint.y * 100}%` : "50% 50%";
+---
+<picture class:list={["responsive-image", className]}>
+  {mobileAsset && <source media="(max-width: 680px)" srcset={mobileSrcset} sizes={sizes ?? "100vw"} />}
+  <img src={src} srcset={srcset} sizes={sizes ?? "(min-width: 1200px) 1200px, 100vw"} width={asset.width} height={asset.height} alt={alt} loading={priority ? "eager" : loading} fetchpriority={priority ? "high" : "auto"} decoding="async" style={`object-fit:${fit};object-position:${focal};aspect-ratio:${asset.width}/${asset.height}`} />
+</picture>

@@ -1,0 +1,31 @@
+---
+---
+<script>
+  import { initializeMarketingIntegrations, trackMarketingEvent } from "../utils/marketing";
+  import { preserveCampaignParams } from "../utils/utm";
+
+  initializeMarketingIntegrations();
+  const currentPage = document.querySelector<HTMLElement>("[data-analytics-page]");
+  if (currentPage?.dataset.analyticsPage) {
+    trackMarketingEvent(currentPage.dataset.analyticsPage, currentPage.dataset.analyticsMenuType ? { menu_type: currentPage.dataset.analyticsMenuType } : {});
+  }
+  const allowedEvents = new Set([
+    "menu_category_click", "menu_pdf_download", "signature_dish_click", "whatsapp_click",
+    "reservation_enquiry_click", "call_click", "directions_click", "bulk_order_enquiry_click",
+    "order_platform_click", "social_profile_click",
+  ]);
+  document.addEventListener("click", (event) => {
+    const clicked = event.target instanceof Element ? event.target : null;
+    const target = clicked?.closest<HTMLElement>("[data-analytics-event]") ?? clicked?.closest<HTMLAnchorElement>("a[href]");
+    const href = target instanceof HTMLAnchorElement ? target.href : "";
+    const inferredName = href.startsWith("tel:") ? "call_click" : href.includes("wa.me/") ? "whatsapp_click" : /google\.[^/]+\/maps|maps\.app\.goo\.gl/i.test(href) ? "directions_click" : undefined;
+    const name = target?.dataset.analyticsEvent ?? inferredName;
+    if (!target || !name || !allowedEvents.has(name)) return;
+    const label = target.dataset.analyticsLabel;
+    const platform = target.dataset.analyticsPlatform;
+    const category = target.dataset.analyticsCategory;
+    trackMarketingEvent(name, { ...(label && { label }), ...(platform && { platform }), ...(category && { category }) });
+  });
+  const campaignSearch = window.location.search;
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((anchor) => preserveCampaignParams(anchor, campaignSearch, window.location.origin));
+</script>

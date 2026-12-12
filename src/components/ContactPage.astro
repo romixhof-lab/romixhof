@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { site, featureEnabled, isPublicRelease, addressLines, directionsUrl } from "../config/site";
+import manifest from "../data/image-manifest.json";
+const hasVerifiedContact = Boolean(addressLines.length || site.telephone || site.email || site.openingHours.length || site.googleMapsLocationUrl);
+const exterior = manifest.assets.find((asset) => asset.assetId === "restaurant-exterior-01");
+const entrance = manifest.assets.find((asset) => asset.assetId === "restaurant-entrance");
+const showExterior = !isPublicRelease || Boolean(exterior && !exterior.isPlaceholder && exterior.approvalStatus === "approved");
+const showEntrance = !isPublicRelease || Boolean(entrance && !entrance.isPlaceholder && entrance.approvalStatus === "approved");
+---
+<BaseLayout structuredData title="Contact Romix | House of Flavours" description="Find confirmed contact details, opening hours and directions for Romix House of Flavours.">
+  <main id="main-content">
+    <PageHero title="Contact Romix" eyebrow="WE WOULD LOVE TO HEAR FROM YOU" description="Find our confirmed contact details and directions." assetId="banner-contact" breadcrumbs={[{ label: "Contact" }]} compact />
+    <section class="contact-layout content-wrap">
+      <div class="contact-details"><p class="eyebrow">PLAN YOUR VISIT</p><h2>We look forward<br /><em>to welcoming you.</em></h2>
+        {hasVerifiedContact ? <dl>{addressLines.length > 0 && <div><dt>Address</dt><dd>{addressLines.map((line, index) => <>{line}{index < addressLines.length - 1 && <br />}</>)}</dd></div>}{site.telephone && <div><dt>Phone</dt><dd><a href={`tel:${site.telephone}`}>{site.displayPhone}</a></dd></div>}{site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}{site.openingHours.map((row) => <div><dt>{row.days}</dt><dd>{row.hours}</dd></div>)}</dl> : <p class="contact-pending">Address, contact information and opening hours will appear when confirmed by the restaurant.</p>}
+        <div class="contact-actions">{directionsUrl && <a class="gold-button" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="directions_click">Directions</a>}{site.instagramUrl && <a class="text-cta" href={site.instagramUrl} target="_blank" rel="noreferrer" data-analytics-event="social_profile_click" data-analytics-platform="instagram">Instagram ↗</a>}{site.facebookUrl && <a class="text-cta" href={site.facebookUrl} target="_blank" rel="noreferrer" data-analytics-event="social_profile_click" data-analytics-platform="facebook">Facebook ↗</a>}{site.youtubeUrl && <a class="text-cta" href={site.youtubeUrl} target="_blank" rel="noreferrer" data-analytics-event="social_profile_click" data-analytics-platform="youtube">YouTube ↗</a>}{site.googleBusinessProfileUrl && <a class="text-cta" href={site.googleBusinessProfileUrl} target="_blank" rel="noreferrer" data-analytics-event="social_profile_click" data-analytics-platform="google-business-profile">Google Business Profile ↗</a>}{featureEnabled("reservations") && <a class="gold-button gold-button--solid" href="/reserve/" data-analytics-event="reservation_enquiry_click">Reservation enquiry</a>}</div>
+      </div>
+      {(showExterior || showEntrance) && <div class="contact-photos">{showExterior && <figure><ResponsiveImage assetId="restaurant-exterior-01" sizes="(min-width: 900px) 42vw, 100vw" /></figure>}{showEntrance && <figure><ResponsiveImage assetId="restaurant-entrance" sizes="(min-width: 900px) 42vw, 100vw" /></figure>}</div>}
+    </section>
+    {site.googleMapsEmbedUrl ? <section class="map-section content-wrap"><h2>Find us</h2><p>Load the map only when you choose to view it.</p><button class="gold-button" type="button" data-map-load>Load interactive map</button><div class="map-frame" data-map-frame hidden><iframe title="Romix House of Flavours – Restaurant Location" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section> : <section class="map-section content-wrap"><h2>Find us</h2><p class="map-pending">Location details coming soon.</p></section>}
+    <script define:vars={{ embedUrl: site.googleMapsEmbedUrl }}>
+      document.querySelector("[data-map-load]")?.addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        const frame = document.querySelector("[data-map-frame]");
+        const iframe = frame?.querySelector("iframe");
+        if (frame && iframe) {
+          iframe.src = embedUrl;
+          frame.hidden = false;
+          button.hidden = true;
+        }
+      });
+    </script>
+  </main>
+</BaseLayout>

@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+node_modules
+dist
+public-release
+.astro
+.DS_Store
+.env
+.env.*
+reference
+docs
+tests

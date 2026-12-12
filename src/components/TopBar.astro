@@ -1,0 +1,6 @@
+---
+import { Phone, Mail } from "@lucide/astro";
+import SocialLinks from "./SocialLinks.astro";
+import { site } from "../config/site";
+---
+<div class="topbar"><div class="topbar__inner"><div class="topbar__contact">{site.telephone && <a href={`tel:${site.telephone}`}><Phone size={14} />{site.displayPhone}</a>}{site.email && <a href={`mailto:${site.email}`}><Mail size={14} />{site.email}</a>}{!site.telephone && !site.email && <span>Welcome to Romix</span>}</div><SocialLinks /></div></div>

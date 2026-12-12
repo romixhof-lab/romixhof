@@ -1,0 +1,10 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+interface Props { id: string; title: string; count?: number; imageAssetId?: string }
+const { id, title, count, imageAssetId } = Astro.props;
+---
+<section class="menu-category" id={id} data-menu-category aria-labelledby={`${id}-title`}>
+  <header class="menu-category__heading"><h2 id={`${id}-title`}>{title}</h2>{typeof count === "number" && <span>{count} {count === 1 ? "item" : "items"}</span>}</header>
+  {imageAssetId && <div class="menu-category__image"><ResponsiveImage assetId={imageAssetId} sizes="(min-width: 900px) 30vw, 100vw" /></div>}
+  <div class="menu-category__items"><slot /></div>
+</section>

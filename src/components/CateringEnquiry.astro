@@ -1,0 +1,110 @@
+---
+import { site } from "../config/site";
+import { cateringServices } from "../data/catering";
+const eventTypes = ["Corporate Event", "Birthday Party", "Wedding or Reception", "Family Gathering", "Housewarming", "Office Lunch", "Conference or Seminar", "Other"];
+const foodPreferences = ["Vegetarian", "Non-Vegetarian", "Both Vegetarian & Non-Vegetarian"];
+const arrangements = ["Individual Food Packets", "Corporate Lunch Boxes", "Bulk Food Containers", "Biryani Handi", "Buffet Catering Enquiry", "To Be Discussed"];
+---
+<form class="catering-form" data-catering-form data-whatsapp={site.whatsappNumber} novalidate>
+  <div class="catering-form__grid">
+    <label>Full Name <span aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="100" required aria-describedby="catering-name-error" /><small id="catering-name-error" class="catering-error"></small></label>
+    <label>Mobile Number <span aria-hidden="true">*</span><input name="mobile" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="catering-mobile-error" /><small id="catering-mobile-error" class="catering-error"></small></label>
+    <label>Company Name <input name="company" autocomplete="organization" maxlength="100" aria-describedby="catering-company-error" /><small id="catering-company-error" class="catering-error"></small></label>
+    <label>Email Address <input name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="catering-email-error" /><small id="catering-email-error" class="catering-error"></small></label>
+    <label>Catering Service <span aria-hidden="true">*</span><select name="service" required aria-describedby="catering-service-error"><option value="">Select a service</option>{cateringServices.map((service) => <option value={service}>{service}</option>)}</select><small id="catering-service-error" class="catering-error"></small></label>
+    <label>Event Type <select name="event" aria-describedby="catering-event-error"><option value="">Select an event</option>{eventTypes.map((option) => <option value={option}>{option}</option>)}</select><small id="catering-event-error" class="catering-error"></small></label>
+    <label>Event Date <span aria-hidden="true">*</span><input name="date" type="date" required aria-describedby="catering-date-error" /><small id="catering-date-error" class="catering-error"></small></label>
+    <label>Number of Guests <span aria-hidden="true">*</span><input name="guests" type="number" min="10" max="1000" step="1" inputmode="numeric" required aria-describedby="catering-guests-hint catering-guests-error" /><small id="catering-guests-hint">10–1,000 guests; Biryani Handi starts at 25.</small><small id="catering-guests-error" class="catering-error"></small></label>
+    <label>Food Preference <span aria-hidden="true">*</span><select name="food" required aria-describedby="catering-food-error"><option value="">Select a preference</option>{foodPreferences.map((option) => <option value={option}>{option}</option>)}</select><small id="catering-food-error" class="catering-error"></small></label>
+    <label>Event Location <span aria-hidden="true">*</span><input name="location" maxlength="200" required aria-describedby="catering-location-error" /><small id="catering-location-error" class="catering-error"></small></label>
+    <label class="catering-form__wide">Preferred Food Arrangement <select name="arrangement" aria-describedby="catering-arrangement-error"><option value="">Select an arrangement</option>{arrangements.map((option) => <option value={option}>{option}</option>)}</select><small id="catering-arrangement-error" class="catering-error"></small></label>
+    <label class="catering-form__wide">Additional Requirements <textarea name="details" rows="4" maxlength="1000" aria-describedby="catering-details-error"></textarea><small id="catering-details-error" class="catering-error"></small></label>
+  </div>
+  <p>All enquiries are subject to availability and confirmation by the Romix team.</p>
+  <div class="catering-form__actions"><button type="submit" class="gold-button gold-button--solid">{site.whatsappNumber ? "Prepare WhatsApp Enquiry" : "Copy Enquiry"}</button>{site.telephone && <a class="gold-button" href={`tel:${site.telephone}`}>Call {site.displayPhone}</a>}</div>
+  <p role="status" aria-live="polite" data-catering-status></p>
+  <label data-catering-manual hidden>Copy the enquiry below<textarea rows="9" readonly data-catering-preview></textarea></label>
+</form>
+<script>
+  import { buildWhatsAppHref } from "../utils/whatsapp";
+  const form = document.querySelector<HTMLFormElement>("[data-catering-form]");
+  if (form) {
+    const service = form.elements.namedItem("service") as HTMLSelectElement;
+    const guests = form.elements.namedItem("guests") as HTMLInputElement;
+    const date = form.elements.namedItem("date") as HTMLInputElement;
+    const status = form.querySelector<HTMLElement>("[data-catering-status]")!;
+    const manual = form.querySelector<HTMLElement>("[data-catering-manual]")!;
+    const preview = form.querySelector<HTMLTextAreaElement>("[data-catering-preview]")!;
+    const today = () => {
+      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.filter((part) => part.type !== "literal").map((part) => [part.type, part.value]));
+      return `${values.year}-${values.month}-${values.day}`;
+    };
+    const updateMinimum = () => { guests.min = service.value === "Biryani Handi" ? "25" : "10"; };
+    date.min = today();
+    service.addEventListener("change", updateMinimum);
+    document.querySelectorAll<HTMLAnchorElement>("[data-catering-service]").forEach((link) => {
+      link.addEventListener("click", () => {
+        service.value = link.dataset.cateringService ?? "";
+        updateMinimum();
+        service.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea:not([readonly])")];
+    const validate = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      let error = "";
+      const value = field.value.trim();
+      if (field.required && !value) error = "This field is required.";
+      else if (field.name === "mobile" && value && !/^(?:\+?91|0)?[6-9]\d{9}$/.test(value.replace(/[\s()-]/g, ""))) error = "Enter a valid Indian mobile number.";
+      else if (field.name === "email" && field instanceof HTMLInputElement && field.validity.typeMismatch) error = "Enter a valid email address.";
+      else if (field.name === "date" && value && value < today()) error = "Choose today or a future date.";
+      else if (field.name === "guests" && value && (!Number.isInteger(Number(value)) || Number(value) < Number(guests.min) || Number(value) > 1000)) error = `Enter a guest count from ${guests.min} to 1,000.`;
+      else if (!field.checkValidity()) error = "Please check this field.";
+      const message = form.querySelector<HTMLElement>(`#catering-${field.name}-error`);
+      if (message) message.textContent = error;
+      if (error) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      return !error;
+    };
+    controls.forEach((field) => field.addEventListener("input", () => { if (field.hasAttribute("aria-invalid")) validate(field); }));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      date.min = today();
+      updateMinimum();
+      manual.hidden = true;
+      const invalid = controls.filter((field) => !validate(field));
+      if (invalid.length) {
+        status.textContent = "Please correct the highlighted fields.";
+        invalid[0].focus();
+        return;
+      }
+      const data = new FormData(form);
+      const value = (name: string) => String(data.get(name) ?? "").trim() || "Not provided";
+      const message = [
+        "Hello Romix Catering Team,", "", "I would like to enquire about catering services.", "",
+        `Name: ${value("name")}`, `Mobile: ${value("mobile")}`, `Company: ${value("company")}`,
+        `Email: ${value("email")}`, `Catering Service: ${value("service")}`, `Event Type: ${value("event")}`,
+        `Event Date: ${value("date")}`, `Number of Guests: ${value("guests")}`, `Food Preference: ${value("food")}`,
+        `Event Location: ${value("location")}`, `Food Arrangement: ${value("arrangement")}`,
+        `Additional Requirements: ${value("details")}`, "", "Please share the available menu options and quotation.",
+      ].join("\n");
+      const whatsapp = buildWhatsAppHref(form.dataset.whatsapp ?? "", message);
+      if (whatsapp) {
+        window.open(whatsapp, "_blank", "noopener,noreferrer");
+        status.textContent = "Please send the prepared WhatsApp message and wait for confirmation.";
+      } else {
+        try {
+          if (!navigator.clipboard) throw new Error("Clipboard is unavailable");
+          await navigator.clipboard.writeText(message);
+          status.textContent = "Enquiry copied. Share it with the Romix team or call to discuss your requirements.";
+        } catch {
+          preview.value = message;
+          manual.hidden = false;
+          preview.focus();
+          preview.select();
+          status.textContent = "Automatic copying is unavailable. Copy the selected enquiry below or call the team.";
+        }
+      }
+    });
+  }
+</script>

@@ -1,0 +1,3324 @@
+{
+  "schemaVersion": 1,
+  "brand": "ROMIX",
+  "tagline": "HOUSE OF FLAVOURS",
+  "generatedAt": "2026-12-05T09:15:43.448Z",
+  "assets": [
+    {
+      "assetId": "catering-hero-desktop",
+      "title": "Catering Hero",
+      "category": "promotions",
+      "expectedFilename": "catering-hero-desktop.webp",
+      "sourceFilename": "catering-hero-desktop.webp",
+      "outputPath": "public/images/catering/catering-hero-desktop.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Indian catering buffet with biryani and vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5f5832125d69479317f392518552f2ab5813d6dfacadb31d13abc30b1eb965a5",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 43874
+    },
+    {
+      "assetId": "catering-hero-mobile",
+      "title": "Catering Hero Mobile",
+      "category": "promotions",
+      "expectedFilename": "catering-hero-mobile.webp",
+      "sourceFilename": "catering-hero-mobile.webp",
+      "outputPath": "public/images/catering/catering-hero-mobile.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [
+        {
+          "width": 900,
+          "height": 1200,
+          "outputPath": "public/images/catering/catering-hero-mobile.webp",
+          "fileSizeBytes": 33018
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Indian catering buffet with biryani and vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "8b9ca882a0b72c2361d248ac5489c82c1ff28026b847e5d6665374c882bcad70",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 33018
+    },
+    {
+      "assetId": "catering-corporate-lunch-boxes",
+      "title": "Corporate Lunch Boxes",
+      "category": "promotions",
+      "expectedFilename": "catering-corporate-lunch-boxes.webp",
+      "sourceFilename": "catering-corporate-lunch-boxes.webp",
+      "outputPath": "public/images/catering/catering-corporate-lunch-boxes.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Corporate lunch boxes for catering.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "9d775f200cd69eb2672cdd307e0e0dd2a5748e090b5b85ca5994c966d0ed007f",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 35854
+    },
+    {
+      "assetId": "catering-event-buffet",
+      "title": "Event Buffet",
+      "category": "promotions",
+      "expectedFilename": "catering-event-buffet.webp",
+      "sourceFilename": "catering-event-buffet.webp",
+      "outputPath": "public/images/catering/catering-event-buffet.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A catering buffet for an event.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "83243eeb86f9fdf6f862a80624281a2eca5ceebd8f05e1159836a67570f90387",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 33048
+    },
+    {
+      "assetId": "catering-food-packets",
+      "title": "Food Packets",
+      "category": "promotions",
+      "expectedFilename": "catering-food-packets.webp",
+      "sourceFilename": "catering-food-packets.webp",
+      "outputPath": "public/images/catering/catering-food-packets.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Individually packed catering meals.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "bd9f946ed135df04fded4a75bf71e06cb9d387a23ffad1a0aecb7b366fb50aff",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 32612
+    },
+    {
+      "assetId": "catering-biryani-handi",
+      "title": "Biryani Handi",
+      "category": "promotions",
+      "expectedFilename": "catering-biryani-handi.webp",
+      "sourceFilename": "catering-biryani-handi.webp",
+      "outputPath": "public/images/catering/catering-biryani-handi.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A handi of biryani for a gathering.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "1afba8f7529f9dc74c1e9efcbcb54dd8d9bfe8c59922b8caf5beaeb8a46a59ef",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 23174
+    },
+    {
+      "assetId": "catering-corporate-special",
+      "title": "Corporate Catering",
+      "category": "promotions",
+      "expectedFilename": "catering-corporate-special.webp",
+      "sourceFilename": "catering-corporate-special.webp",
+      "outputPath": "public/images/catering/catering-corporate-special.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Corporate lunch boxes for a team.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5bd4413b2b10538dfeee7372a10832f35620eeee46c075139d52dad02b810a80",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 34378
+    },
+    {
+      "assetId": "catering-special-biryani-handi",
+      "title": "Special Biryani Handi",
+      "category": "promotions",
+      "expectedFilename": "catering-special-biryani-handi.webp",
+      "sourceFilename": "catering-special-biryani-handi.webp",
+      "outputPath": "public/images/catering/catering-special-biryani-handi.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Biryani served in a traditional handi.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "163845acefb6b5702fd5092b25076d70ebe81b2820dafd07e04c9ab2f706615a",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 24518
+    },
+    {
+      "assetId": "catering-vegetarian-spread",
+      "title": "Vegetarian Spread",
+      "category": "promotions",
+      "expectedFilename": "catering-vegetarian-spread.webp",
+      "sourceFilename": "catering-vegetarian-spread.webp",
+      "outputPath": "public/images/catering/catering-vegetarian-spread.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A selection of vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "42e267daa7352cdf31120e342185e0af02a8b6093660d849d1f37a0e0cc95114",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 34226
+    },
+    {
+      "assetId": "catering-non-vegetarian-spread",
+      "title": "Non-Vegetarian Spread",
+      "category": "promotions",
+      "expectedFilename": "catering-non-vegetarian-spread.webp",
+      "sourceFilename": "catering-non-vegetarian-spread.webp",
+      "outputPath": "public/images/catering/catering-non-vegetarian-spread.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A selection of non-vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ae8b6c13991a7cb2a25b6b800ab01ead5101191a41dfc62df36f277a2f460eda",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 35998
+    },
+    {
+      "assetId": "romix-logo",
+      "title": "Romix Logo",
+      "category": "brand",
+      "expectedFilename": "romix-logo.png",
+      "sourceFilename": "romix-logo.png",
+      "outputPath": "public/images/brand/romix-logo.png",
+      "width": 600,
+      "height": 240,
+      "aspectRatio": "5:2",
+      "responsiveVariants": [],
+      "format": "png",
+      "compressionQuality": null,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix Logo at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "eb48838fad50ef4c3480d94628df37f2beb0f66b79d772fd5fe661329a583b75",
+      "lastUpdated": "2026-12-12T15:04:30Z",
+      "required": true,
+      "fileSizeBytes": 52498
+    },
+    {
+      "assetId": "romix-icon",
+      "title": "Romix Icon",
+      "category": "brand",
+      "expectedFilename": "romix-icon.png",
+      "sourceFilename": "romix-icon.png",
+      "outputPath": "public/images/brand/romix-icon.png",
+      "width": 512,
+      "height": 512,
+      "aspectRatio": "1:1",
+      "responsiveVariants": [],
+      "format": "png",
+      "compressionQuality": null,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Romix Icon at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "25a5e248f0016c3187ca163d1077c582592db4306a737f1a3cd7b692a3618a63",
+      "lastUpdated": "2026-12-05T10:07:50Z",
+      "required": true,
+      "fileSizeBytes": 13233
+    },
+    {
+      "assetId": "hero-tandoori-grill",
+      "title": "Hero Tandoori Grill",
+      "category": "hero",
+      "expectedFilename": "hero-tandoori-grill.webp",
+      "sourceFilename": "hero-tandoori-grill.png.png",
+      "outputPath": "public/images/hero/hero-tandoori-grill.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "responsiveVariants": [
+        {
+          "width": 640,
+          "height": 360,
+          "outputPath": "public/images/hero/hero-tandoori-grill-640.webp",
+          "fileSizeBytes": 64386
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "outputPath": "public/images/hero/hero-tandoori-grill-960.webp",
+          "fileSizeBytes": 134478
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "outputPath": "public/images/hero/hero-tandoori-grill-1280.webp",
+          "fileSizeBytes": 213026
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "outputPath": "public/images/hero/hero-tandoori-grill.webp",
+          "fileSizeBytes": 310042
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Tandoori Grill at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "b20409f48acbb47e8597499a1d996ad99903678468d78ac2234bd0bf4d7fb6f7",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": true,
+      "fileSizeBytes": 310042
+    },
+    {
+      "assetId": "hero-biryani",
+      "title": "Hero Biryani",
+      "category": "hero",
+      "expectedFilename": "hero-biryani.webp",
+      "sourceFilename": "hero-biryani.png.png",
+      "outputPath": "public/images/hero/hero-biryani.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "responsiveVariants": [
+        {
+          "width": 640,
+          "height": 360,
+          "outputPath": "public/images/hero/hero-biryani-640.webp",
+          "fileSizeBytes": 63282
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "outputPath": "public/images/hero/hero-biryani-960.webp",
+          "fileSizeBytes": 119758
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "outputPath": "public/images/hero/hero-biryani-1280.webp",
+          "fileSizeBytes": 188592
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "outputPath": "public/images/hero/hero-biryani.webp",
+          "fileSizeBytes": 272860
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Biryani at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "d209faa7d5625ff6698cad1410dfcab6df5138f7a4e211a98de5a07fadd41321",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": false,
+      "fileSizeBytes": 272860
+    },
+    {
+      "assetId": "hero-chef-cooking",
+      "title": "Hero Chef Cooking",
+      "category": "hero",
+      "expectedFilename": "hero-chef-cooking.webp",
+      "sourceFilename": "hero-chef-cooking.png",
+      "outputPath": "public/images/hero/hero-chef-cooking.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "responsiveVariants": [
+        {
+          "width": 640,
+          "height": 360,
+          "outputPath": "public/images/hero/hero-chef-cooking-640.webp",
+          "fileSizeBytes": 83226
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "outputPath": "public/images/hero/hero-chef-cooking-960.webp",
+          "fileSizeBytes": 154900
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "outputPath": "public/images/hero/hero-chef-cooking-1280.webp",
+          "fileSizeBytes": 228282
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "outputPath": "public/images/hero/hero-chef-cooking.webp",
+          "fileSizeBytes": 357052
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Chef Cooking at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "48b816ddcb1ee5ff9f7e609047389ba79d26d794438e5adedee90dbf5bb63de3",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": false,
+      "fileSizeBytes": 357052
+    },
+    {
+      "assetId": "hero-tandoori-grill-mobile",
+      "title": "Hero Tandoori Grill Mobile",
+      "category": "hero",
+      "expectedFilename": "hero-tandoori-grill-mobile.webp",
+      "sourceFilename": "hero-tandoori-grill-mobile.png",
+      "outputPath": "public/images/hero/hero-tandoori-grill-mobile.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [
+        {
+          "width": 600,
+          "height": 800,
+          "outputPath": "public/images/hero/hero-tandoori-grill-mobile-600.webp",
+          "fileSizeBytes": 123998
+        },
+        {
+          "width": 900,
+          "height": 1200,
+          "outputPath": "public/images/hero/hero-tandoori-grill-mobile.webp",
+          "fileSizeBytes": 234214
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Tandoori Grill Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "dba0f12855cd97aef4d1a332a450195b6cdc90fb774f9b752f07da538539fbe3",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": true,
+      "fileSizeBytes": 234214
+    },
+    {
+      "assetId": "hero-biryani-mobile",
+      "title": "Hero Biryani Mobile",
+      "category": "hero",
+      "expectedFilename": "hero-biryani-mobile.webp",
+      "sourceFilename": "hero-biryani-mobile.png.png",
+      "outputPath": "public/images/hero/hero-biryani-mobile.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [
+        {
+          "width": 600,
+          "height": 800,
+          "outputPath": "public/images/hero/hero-biryani-mobile-600.webp",
+          "fileSizeBytes": 120818
+        },
+        {
+          "width": 900,
+          "height": 1200,
+          "outputPath": "public/images/hero/hero-biryani-mobile.webp",
+          "fileSizeBytes": 220852
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Biryani Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "6a86ad4d5c0ffc0f3bb18fbd0a5a8288a5015769f110d2f5303a5c2788c65072",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": false,
+      "fileSizeBytes": 220852
+    },
+    {
+      "assetId": "hero-chef-cooking-mobile",
+      "title": "Hero Chef Cooking Mobile",
+      "category": "hero",
+      "expectedFilename": "hero-chef-cooking-mobile.webp",
+      "sourceFilename": "hero-chef-cooking-mobile.png",
+      "outputPath": "public/images/hero/hero-chef-cooking-mobile.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [
+        {
+          "width": 600,
+          "height": 800,
+          "outputPath": "public/images/hero/hero-chef-cooking-mobile-600.webp",
+          "fileSizeBytes": 108954
+        },
+        {
+          "width": 900,
+          "height": 1200,
+          "outputPath": "public/images/hero/hero-chef-cooking-mobile.webp",
+          "fileSizeBytes": 178372
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Hero Chef Cooking Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "00bcf8c3c85f61d3681fa704167a9a645c4e01b3e3c771dfbea896b92e8ec24a",
+      "lastUpdated": "2026-12-12T15:44:17Z",
+      "required": false,
+      "fileSizeBytes": 178372
+    },
+    {
+      "assetId": "banner-about",
+      "title": "Banner About",
+      "category": "banners",
+      "expectedFilename": "banner-about.webp",
+      "sourceFilename": "banner-about.webp",
+      "outputPath": "public/images/banners/banner-about.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-about-960.webp",
+          "fileSizeBytes": 8518
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-about-1440.webp",
+          "fileSizeBytes": 13196
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-about.webp",
+          "fileSizeBytes": 18826
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner About at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "95b78c5a29ef20f37070740948ece7249a215de0f3fc430776f4f824cc4db4b7",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18826
+    },
+    {
+      "assetId": "banner-menu",
+      "title": "Banner Menu",
+      "category": "banners",
+      "expectedFilename": "banner-menu.webp",
+      "sourceFilename": "banner-menu.webp",
+      "outputPath": "public/images/banners/banner-menu.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-menu-960.webp",
+          "fileSizeBytes": 8282
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-menu-1440.webp",
+          "fileSizeBytes": 12920
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-menu.webp",
+          "fileSizeBytes": 18792
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Menu at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "e4c3f2e6439c60f5832b937c9b2b8909fa17ad4977e90eea0f73dedf90adcdaf",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18792
+    },
+    {
+      "assetId": "banner-private-dining",
+      "title": "Banner Private Dining",
+      "category": "banners",
+      "expectedFilename": "banner-private-dining.webp",
+      "sourceFilename": "banner-private-dining.webp",
+      "outputPath": "public/images/banners/banner-private-dining.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-private-dining-960.webp",
+          "fileSizeBytes": 11812
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-private-dining-1440.webp",
+          "fileSizeBytes": 18296
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-private-dining.webp",
+          "fileSizeBytes": 24460
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Private Dining at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "4d15cdccf91ffe9c4a18e46945e8d8bbf9013af8b05a737b3193c00621aa17b9",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 24460
+    },
+    {
+      "assetId": "banner-reserve",
+      "title": "Banner Reserve",
+      "category": "banners",
+      "expectedFilename": "banner-reserve.webp",
+      "sourceFilename": "banner-reserve.webp",
+      "outputPath": "public/images/banners/banner-reserve.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-reserve-960.webp",
+          "fileSizeBytes": 11362
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-reserve-1440.webp",
+          "fileSizeBytes": 17318
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-reserve.webp",
+          "fileSizeBytes": 23550
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Reserve at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "4c3a232b9341e1f2872198276b4c547f4f59fff02cc3e6bfe13231f7a2373391",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23550
+    },
+    {
+      "assetId": "banner-gallery",
+      "title": "Banner Gallery",
+      "category": "banners",
+      "expectedFilename": "banner-gallery.webp",
+      "sourceFilename": "banner-gallery.webp",
+      "outputPath": "public/images/banners/banner-gallery.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-gallery-960.webp",
+          "fileSizeBytes": 8694
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-gallery-1440.webp",
+          "fileSizeBytes": 13160
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-gallery.webp",
+          "fileSizeBytes": 19182
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Gallery at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "4825c30f529c46c4457836302981d700057fc8f064e1368cd7a7a1c1971496d7",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 19182
+    },
+    {
+      "assetId": "banner-contact",
+      "title": "Banner Contact",
+      "category": "banners",
+      "expectedFilename": "banner-contact.webp",
+      "sourceFilename": "banner-contact.webp",
+      "outputPath": "public/images/banners/banner-contact.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-contact-960.webp",
+          "fileSizeBytes": 8314
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-contact-1440.webp",
+          "fileSizeBytes": 12822
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-contact.webp",
+          "fileSizeBytes": 18304
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Contact at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "f632ede26459fd5c0101e91e6da949a30cc19a453c67a996d7812dd2ee59d989",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18304
+    },
+    {
+      "assetId": "banner-order",
+      "title": "Banner Order",
+      "category": "banners",
+      "expectedFilename": "banner-order.webp",
+      "sourceFilename": "banner-order.webp",
+      "outputPath": "public/images/banners/banner-order.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-order-960.webp",
+          "fileSizeBytes": 8322
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-order-1440.webp",
+          "fileSizeBytes": 12584
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-order.webp",
+          "fileSizeBytes": 18500
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Order at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "0a14e8f80eaf5d4ee5cd2a0e9c8897b866ec6b0640310b1500f310f72de13418",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18500
+    },
+    {
+      "assetId": "banner-gifts",
+      "title": "Banner Gifts",
+      "category": "banners",
+      "expectedFilename": "banner-gifts.webp",
+      "sourceFilename": "banner-gifts.webp",
+      "outputPath": "public/images/banners/banner-gifts.webp",
+      "width": 1920,
+      "height": 640,
+      "aspectRatio": "3:1",
+      "responsiveVariants": [
+        {
+          "width": 960,
+          "height": 320,
+          "outputPath": "public/images/banners/banner-gifts-960.webp",
+          "fileSizeBytes": 8314
+        },
+        {
+          "width": 1440,
+          "height": 480,
+          "outputPath": "public/images/banners/banner-gifts-1440.webp",
+          "fileSizeBytes": 12624
+        },
+        {
+          "width": 1920,
+          "height": 640,
+          "outputPath": "public/images/banners/banner-gifts.webp",
+          "fileSizeBytes": 18298
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 307200,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Banner Gifts at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "323b42d26ba6b4446436a27820a3c887bf2cf375e587e2669c9c29d4124d1ef8",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18298
+    },
+    {
+      "assetId": "paneer-pasanda",
+      "title": "Paneer Pasanda",
+      "category": "signature",
+      "expectedFilename": "paneer-pasanda.webp",
+      "sourceFilename": "paneer-pasanda.png",
+      "outputPath": "public/images/signature/paneer-pasanda.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/paneer-pasanda-400.webp",
+          "fileSizeBytes": 25232
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/paneer-pasanda-800.webp",
+          "fileSizeBytes": 76692
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/paneer-pasanda.webp",
+          "fileSizeBytes": 139292
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Paneer Pasanda at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "8d6a5b732748923a040a3cdb5b1cecd18a8c86947d93c8ef33df659cf9d76216",
+      "lastUpdated": "2026-12-12T15:04:30Z",
+      "required": false,
+      "fileSizeBytes": 139292
+    },
+    {
+      "assetId": "chicken-biryani",
+      "title": "Chicken Biryani",
+      "category": "signature",
+      "expectedFilename": "chicken-biryani.webp",
+      "sourceFilename": "chicken-biryani.png",
+      "outputPath": "public/images/signature/chicken-biryani.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/chicken-biryani-400.webp",
+          "fileSizeBytes": 15826
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/chicken-biryani-800.webp",
+          "fileSizeBytes": 44260
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/chicken-biryani.webp",
+          "fileSizeBytes": 74448
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Chicken Biryani at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "ede6714f482c98a16f7a5c101f63294fd8906387dfee8aca00836b5105b1aae6",
+      "lastUpdated": "2026-12-12T15:04:30Z",
+      "required": true,
+      "fileSizeBytes": 74448
+    },
+    {
+      "assetId": "mutton-marag",
+      "title": "Mutton Marag",
+      "category": "signature",
+      "expectedFilename": "mutton-marag.webp",
+      "sourceFilename": "mutton-marag.webp",
+      "outputPath": "public/images/signature/mutton-marag.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/mutton-marag-400.webp",
+          "fileSizeBytes": 7214
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/mutton-marag-800.webp",
+          "fileSizeBytes": 13542
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/mutton-marag.webp",
+          "fileSizeBytes": 22728
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Mutton Marag at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ff549da7c276c3aac98d09e9758eea57797071f1f1dfcc15ac1686011a98f2d6",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 22728
+    },
+    {
+      "assetId": "boneless-mutton-biryani",
+      "title": "Boneless Mutton Biryani",
+      "category": "signature",
+      "expectedFilename": "boneless-mutton-biryani.webp",
+      "sourceFilename": "boneless-mutton-biryani.webp",
+      "outputPath": "public/images/signature/boneless-mutton-biryani.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/boneless-mutton-biryani-400.webp",
+          "fileSizeBytes": 7980
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/boneless-mutton-biryani-800.webp",
+          "fileSizeBytes": 14530
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/boneless-mutton-biryani.webp",
+          "fileSizeBytes": 24448
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Boneless Mutton Biryani at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5a46805b4be5b2c15be6dc466ae169f8495eae61aa3159ebfe1131da498599d5",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 24448
+    },
+    {
+      "assetId": "apricot-delight",
+      "title": "Apricot Delight",
+      "category": "signature",
+      "expectedFilename": "apricot-delight.webp",
+      "sourceFilename": "apricot-delight.webp",
+      "outputPath": "public/images/signature/apricot-delight.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/apricot-delight-400.webp",
+          "fileSizeBytes": 6454
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/apricot-delight-800.webp",
+          "fileSizeBytes": 10636
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/apricot-delight.webp",
+          "fileSizeBytes": 18260
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Apricot Delight at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "594aa75073157fb95693c86cf98283d32ac8d30ae0fe83a5ebaa3636d465b62b",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18260
+    },
+    {
+      "assetId": "tandoori-platter",
+      "title": "Tandoori Platter",
+      "category": "signature",
+      "expectedFilename": "tandoori-platter.webp",
+      "sourceFilename": "tandoori-platter.webp",
+      "outputPath": "public/images/signature/tandoori-platter.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/signature/tandoori-platter-400.webp",
+          "fileSizeBytes": 7716
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/signature/tandoori-platter-800.webp",
+          "fileSizeBytes": 14574
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/signature/tandoori-platter.webp",
+          "fileSizeBytes": 23826
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Tandoori Platter at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ed28726490b4ba40cc0bb251cc78c6a855f177dee2c7770b2e4e45dabb444978",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": true,
+      "fileSizeBytes": 23826
+    },
+    {
+      "assetId": "menu-lunch",
+      "title": "Menu Lunch",
+      "category": "menu",
+      "expectedFilename": "menu-lunch.webp",
+      "sourceFilename": "menu-lunch.webp",
+      "outputPath": "public/images/menu/menu-lunch.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Menu Lunch at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "09a32af35f492599a57ce2a6c707e3162e4a574762c2fe64dae83cde8fd6de71",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32554
+    },
+    {
+      "assetId": "menu-dinner",
+      "title": "Menu Dinner",
+      "category": "menu",
+      "expectedFilename": "menu-dinner.webp",
+      "sourceFilename": "menu-dinner.webp",
+      "outputPath": "public/images/menu/menu-dinner.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Menu Dinner at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "d7209d672681f05635f745108f5a902662ee3a68dfee2ab54817f65e0fe22e51",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": true,
+      "fileSizeBytes": 32528
+    },
+    {
+      "assetId": "menu-drinks",
+      "title": "Menu Drinks",
+      "category": "menu",
+      "expectedFilename": "menu-drinks.webp",
+      "sourceFilename": "menu-drinks.webp",
+      "outputPath": "public/images/menu/menu-drinks.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Menu Drinks at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "99a83cc7196dda57c12746a4f3ff74aa5405ef1baeeb3bf7dcd3dd5910c51ca6",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 16386
+    },
+    {
+      "assetId": "menu-desserts",
+      "title": "Menu Desserts",
+      "category": "menu",
+      "expectedFilename": "menu-desserts.webp",
+      "sourceFilename": "menu-desserts.webp",
+      "outputPath": "public/images/menu/menu-desserts.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Menu Desserts at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ff8faddf52df88fdd8288db62aa0fa0e481fb362bd06e297847555c18d87affd",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 16960
+    },
+    {
+      "assetId": "category-soups",
+      "title": "Category Soups",
+      "category": "categories",
+      "expectedFilename": "category-soups.webp",
+      "sourceFilename": "category-soups.webp",
+      "outputPath": "public/images/categories/category-soups.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-soups-400.webp",
+          "fileSizeBytes": 7350
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-soups-800.webp",
+          "fileSizeBytes": 13794
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-soups.webp",
+          "fileSizeBytes": 23196
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Soups at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "86fab8eac708aaf4c5c1a4229cdcb61c4bd436a879213b94df071a3cb32ac7c7",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23196
+    },
+    {
+      "assetId": "category-tandoori",
+      "title": "Category Tandoori",
+      "category": "categories",
+      "expectedFilename": "category-tandoori.webp",
+      "sourceFilename": "category-tandoori.webp",
+      "outputPath": "public/images/categories/category-tandoori.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-tandoori-400.webp",
+          "fileSizeBytes": 8290
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-tandoori-800.webp",
+          "fileSizeBytes": 15170
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-tandoori.webp",
+          "fileSizeBytes": 25264
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Tandoori at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "313dcc0510a06cdb89559b32325f19d0459140e9c4c08cc8d6c1f0488cb72492",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 25264
+    },
+    {
+      "assetId": "category-veg-starters",
+      "title": "Category Veg Starters",
+      "category": "categories",
+      "expectedFilename": "category-veg-starters.webp",
+      "sourceFilename": "category-veg-starters.webp",
+      "outputPath": "public/images/categories/category-veg-starters.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-veg-starters-400.webp",
+          "fileSizeBytes": 10228
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-veg-starters-800.webp",
+          "fileSizeBytes": 20044
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-veg-starters.webp",
+          "fileSizeBytes": 34818
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Veg Starters at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "e3615aed435b2b5476c423b92ef03d57185af6798b49478fd5038716c2471206",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 34818
+    },
+    {
+      "assetId": "category-nonveg-starters",
+      "title": "Category Nonveg Starters",
+      "category": "categories",
+      "expectedFilename": "category-nonveg-starters.webp",
+      "sourceFilename": "category-nonveg-starters.webp",
+      "outputPath": "public/images/categories/category-nonveg-starters.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-nonveg-starters-400.webp",
+          "fileSizeBytes": 10476
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-nonveg-starters-800.webp",
+          "fileSizeBytes": 20438
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-nonveg-starters.webp",
+          "fileSizeBytes": 35254
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Nonveg Starters at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "0abf7e553eb8f2785b682551eb1c8b6c3932955440a7074516961b044a4d54d5",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 35254
+    },
+    {
+      "assetId": "category-indian-curries",
+      "title": "Category Indian Curries",
+      "category": "categories",
+      "expectedFilename": "category-indian-curries.webp",
+      "sourceFilename": "category-indian-curries.webp",
+      "outputPath": "public/images/categories/category-indian-curries.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-indian-curries-400.webp",
+          "fileSizeBytes": 10170
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-indian-curries-800.webp",
+          "fileSizeBytes": 20216
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-indian-curries.webp",
+          "fileSizeBytes": 35254
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Indian Curries at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "9956976f72032f61c7e7fdc6c01001d962f5db417cff26e1e68e73d4bfe2b31d",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 35254
+    },
+    {
+      "assetId": "category-chinese",
+      "title": "Category Chinese",
+      "category": "categories",
+      "expectedFilename": "category-chinese.webp",
+      "sourceFilename": "category-chinese.webp",
+      "outputPath": "public/images/categories/category-chinese.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-chinese-400.webp",
+          "fileSizeBytes": 9906
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-chinese-800.webp",
+          "fileSizeBytes": 19524
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-chinese.webp",
+          "fileSizeBytes": 33746
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Chinese at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "86182d46836bfb79bdc740a43f3e2c9ed326d27b1101abda51169ca6ed1c3f74",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 33746
+    },
+    {
+      "assetId": "category-biryani",
+      "title": "Category Biryani",
+      "category": "categories",
+      "expectedFilename": "category-biryani.webp",
+      "sourceFilename": "category-biryani.webp",
+      "outputPath": "public/images/categories/category-biryani.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-biryani-400.webp",
+          "fileSizeBytes": 7410
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-biryani-800.webp",
+          "fileSizeBytes": 13956
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-biryani.webp",
+          "fileSizeBytes": 23346
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Biryani at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "f79e73b8c9c619bc0489cad1148c83507a2a92718b4336cea2037f7f1d92c776",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23346
+    },
+    {
+      "assetId": "category-breads",
+      "title": "Category Breads",
+      "category": "categories",
+      "expectedFilename": "category-breads.webp",
+      "sourceFilename": "category-breads.webp",
+      "outputPath": "public/images/categories/category-breads.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-breads-400.webp",
+          "fileSizeBytes": 9906
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-breads-800.webp",
+          "fileSizeBytes": 19640
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-breads.webp",
+          "fileSizeBytes": 34574
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Breads at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "2cd70032c974a5804a1fd4c15f31ece2f9c373a7d303ab9466513457e57cc1b0",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 34574
+    },
+    {
+      "assetId": "category-mojitos",
+      "title": "Category Mojitos",
+      "category": "categories",
+      "expectedFilename": "category-mojitos.webp",
+      "sourceFilename": "category-mojitos.webp",
+      "outputPath": "public/images/categories/category-mojitos.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-mojitos-400.webp",
+          "fileSizeBytes": 6582
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-mojitos-800.webp",
+          "fileSizeBytes": 10990
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-mojitos.webp",
+          "fileSizeBytes": 18630
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Mojitos at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "8ab1cc2792be765e4af6887b8b53e99974fb762ce32946ea949b2398abf39888",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18630
+    },
+    {
+      "assetId": "category-desserts",
+      "title": "Category Desserts",
+      "category": "categories",
+      "expectedFilename": "category-desserts.webp",
+      "sourceFilename": "category-desserts.webp",
+      "outputPath": "public/images/categories/category-desserts.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-desserts-400.webp",
+          "fileSizeBytes": 6278
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-desserts-800.webp",
+          "fileSizeBytes": 10958
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-desserts.webp",
+          "fileSizeBytes": 18906
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Desserts at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "84cb108250f8eb10da0d7dd767ca29219366e1b12784957438f90762cfba3676",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18906
+    },
+    {
+      "assetId": "category-add-ons",
+      "title": "Category Add Ons",
+      "category": "categories",
+      "expectedFilename": "category-add-ons.webp",
+      "sourceFilename": "category-add-ons.webp",
+      "outputPath": "public/images/categories/category-add-ons.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/categories/category-add-ons-400.webp",
+          "fileSizeBytes": 9904
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/categories/category-add-ons-800.webp",
+          "fileSizeBytes": 19548
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/categories/category-add-ons.webp",
+          "fileSizeBytes": 33724
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 153600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Category Add Ons at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "4dd02e00cdfccdf90fc6e46d0e062d97be58da66e761fa34939d5c681ad692cf",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 33724
+    },
+    {
+      "assetId": "restaurant-interior-01",
+      "title": "Restaurant Interior 01",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-interior-01.webp",
+      "sourceFilename": "restaurant-interior-01.webp",
+      "outputPath": "public/images/restaurant/restaurant-interior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-interior-01-400.webp",
+          "fileSizeBytes": 8660
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-interior-01-800.webp",
+          "fileSizeBytes": 15536
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-interior-01-1200.webp",
+          "fileSizeBytes": 26312
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-interior-01.webp",
+          "fileSizeBytes": 37606
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Interior 01 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "c0b1394a45e5a8f8029121040165d341645ddd103d5fb4a6fc4bf9296e06727f",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 37606
+    },
+    {
+      "assetId": "restaurant-interior-02",
+      "title": "Restaurant Interior 02",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-interior-02.webp",
+      "sourceFilename": "restaurant-interior-02.webp",
+      "outputPath": "public/images/restaurant/restaurant-interior-02.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-interior-02-400.webp",
+          "fileSizeBytes": 8598
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-interior-02-800.webp",
+          "fileSizeBytes": 15438
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-interior-02-1200.webp",
+          "fileSizeBytes": 26970
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-interior-02.webp",
+          "fileSizeBytes": 36950
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Interior 02 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "899e0f8b08b1e4eaaa8fc91b66875e251554061c3a73e425bb0fb385491b3855",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 36950
+    },
+    {
+      "assetId": "restaurant-interior-03",
+      "title": "Restaurant Interior 03",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-interior-03.webp",
+      "sourceFilename": "restaurant-interior-03.webp",
+      "outputPath": "public/images/restaurant/restaurant-interior-03.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-interior-03-400.webp",
+          "fileSizeBytes": 8774
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-interior-03-800.webp",
+          "fileSizeBytes": 15878
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-interior-03-1200.webp",
+          "fileSizeBytes": 27572
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-interior-03.webp",
+          "fileSizeBytes": 37248
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Interior 03 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "f5b43a7eda370884d63ca099b84a52915ffefb43b7271c3a8b14e3c8532b8e56",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 37248
+    },
+    {
+      "assetId": "restaurant-exterior-01",
+      "title": "Restaurant Exterior 01",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-exterior-01.webp",
+      "sourceFilename": "restaurant-exterior-01.webp",
+      "outputPath": "public/images/restaurant/restaurant-exterior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-exterior-01-400.webp",
+          "fileSizeBytes": 8640
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-exterior-01-800.webp",
+          "fileSizeBytes": 15630
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-exterior-01-1200.webp",
+          "fileSizeBytes": 26846
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-exterior-01.webp",
+          "fileSizeBytes": 37144
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Exterior 01 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "6b9f72ce442f835b9114e8c703c7b402590298dee8970e5d81e27cbb2ac9d219",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 37144
+    },
+    {
+      "assetId": "restaurant-entrance",
+      "title": "Restaurant Entrance",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-entrance.webp",
+      "sourceFilename": "restaurant-entrance.webp",
+      "outputPath": "public/images/restaurant/restaurant-entrance.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-entrance-400.webp",
+          "fileSizeBytes": 8298
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-entrance-800.webp",
+          "fileSizeBytes": 15182
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-entrance-1200.webp",
+          "fileSizeBytes": 26532
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-entrance.webp",
+          "fileSizeBytes": 35486
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Entrance at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ddc62d229439146525ad59c29681ee558399726f057941868c438400224724b7",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 35486
+    },
+    {
+      "assetId": "restaurant-private-dining",
+      "title": "Restaurant Private Dining",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-private-dining.webp",
+      "sourceFilename": "restaurant-private-dining.webp",
+      "outputPath": "public/images/restaurant/restaurant-private-dining.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-private-dining-400.webp",
+          "fileSizeBytes": 8904
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-private-dining-800.webp",
+          "fileSizeBytes": 15762
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-private-dining-1200.webp",
+          "fileSizeBytes": 27294
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-private-dining.webp",
+          "fileSizeBytes": 37804
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Private Dining at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "e11b64543fd3f2073a1f1724477ea249d45d3d1b87d5d518d7c99611a808421e",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 37804
+    },
+    {
+      "assetId": "restaurant-celebrations",
+      "title": "Restaurant Celebrations",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-celebrations.webp",
+      "sourceFilename": "restaurant-celebrations.webp",
+      "outputPath": "public/images/restaurant/restaurant-celebrations.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-celebrations-400.webp",
+          "fileSizeBytes": 8838
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-celebrations-800.webp",
+          "fileSizeBytes": 15474
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-celebrations-1200.webp",
+          "fileSizeBytes": 27180
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-celebrations.webp",
+          "fileSizeBytes": 37170
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Celebrations at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "6ee5de37cc2c87c38abe3e04d642cc2e292c59b0923413c8d158f45c178236fd",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 37170
+    },
+    {
+      "assetId": "restaurant-kitchen",
+      "title": "Restaurant Kitchen",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-kitchen.webp",
+      "sourceFilename": "restaurant-kitchen.webp",
+      "outputPath": "public/images/restaurant/restaurant-kitchen.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-kitchen-400.webp",
+          "fileSizeBytes": 8764
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-kitchen-800.webp",
+          "fileSizeBytes": 15588
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-kitchen-1200.webp",
+          "fileSizeBytes": 25862
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-kitchen.webp",
+          "fileSizeBytes": 36464
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Kitchen at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "23886d7404c86d50806c7e9f7c74f293766aa1a07a781404f267b756c68504e0",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 36464
+    },
+    {
+      "assetId": "restaurant-team",
+      "title": "Restaurant Team",
+      "category": "restaurant",
+      "expectedFilename": "restaurant-team.webp",
+      "sourceFilename": "restaurant-team.webp",
+      "outputPath": "public/images/restaurant/restaurant-team.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/restaurant-team-400.webp",
+          "fileSizeBytes": 8236
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/restaurant-team-800.webp",
+          "fileSizeBytes": 15014
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/restaurant-team-1200.webp",
+          "fileSizeBytes": 25734
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/restaurant-team.webp",
+          "fileSizeBytes": 35032
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Restaurant Team at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "a69616e5a67670be9d947819b49bda8bf85e6df1b3b148c73f2ca7c8ecf315c4",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 35032
+    },
+    {
+      "assetId": "romix-our-story-family-and-flavour",
+      "title": "Romix Our Story",
+      "category": "restaurant",
+      "expectedFilename": "romix-our-story-family-and-flavour.webp",
+      "sourceFilename": "Romix Our Story_ Family and Flavor.png",
+      "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour.webp",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour-800.webp",
+          "fileSizeBytes": 88378
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour-1200.webp",
+          "fileSizeBytes": 155264
+        },
+        {
+          "width": 1448,
+          "height": 1086,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour.webp",
+          "fileSizeBytes": 200008
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 92,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix House of Flavours – Our Story, celebrating family dining, authentic flavours, hygiene and quality food.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "2d924c0f9a38b2049e522c7f40d840c67ba0355a68257b054b00844324572a73",
+      "lastUpdated": "2026-12-12T17:12:55Z",
+      "required": false,
+      "fileSizeBytes": 200008
+    },
+    {
+      "assetId": "about-gathering-interior",
+      "title": "Gathering Restaurant Interior",
+      "category": "restaurant",
+      "expectedFilename": "gathering-interior.webp",
+      "sourceFilename": "romix_resturent.png",
+      "outputPath": "public/images/about/gathering-interior.webp",
+      "width": 1568,
+      "height": 1003,
+      "aspectRatio": "1568:1003",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 512,
+          "outputPath": "public/images/about/gathering-interior-800.webp",
+          "fileSizeBytes": 132314
+        },
+        {
+          "width": 1200,
+          "height": 768,
+          "outputPath": "public/images/about/gathering-interior-1200.webp",
+          "fileSizeBytes": 262280
+        },
+        {
+          "width": 1568,
+          "height": 1003,
+          "outputPath": "public/images/about/gathering-interior.webp",
+          "fileSizeBytes": 371142
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 90,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix restaurant interiors with modern ambience and seating.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "0cb4a3252098976907fdd05e30405b10155af21b65ae2bca88b08d2af4507eb8",
+      "lastUpdated": "2026-12-12T17:34:01Z",
+      "required": false,
+      "fileSizeBytes": 371142
+    },
+    {
+      "assetId": "about-gathering-food",
+      "title": "Gathering Food Quality",
+      "category": "restaurant",
+      "expectedFilename": "gathering-food.webp",
+      "sourceFilename": "Quality_Without_Compromise_Feast.png",
+      "outputPath": "public/images/about/gathering-food.webp",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/about/gathering-food-800.webp",
+          "fileSizeBytes": 148940
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/about/gathering-food-1200.webp",
+          "fileSizeBytes": 291292
+        },
+        {
+          "width": 1448,
+          "height": 1086,
+          "outputPath": "public/images/about/gathering-food.webp",
+          "fileSizeBytes": 376088
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 90,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix food quality spread with biryani, curry, naan and accompaniments.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "1b2cf79964823c9fe07ce1d51e13a56e4cf785a88274b1438149c5f3fb4ed6b4",
+      "lastUpdated": "2026-12-12T17:34:01Z",
+      "required": false,
+      "fileSizeBytes": 376088
+    },
+    {
+      "assetId": "brand-story",
+      "title": "Brand Story",
+      "category": "restaurant",
+      "expectedFilename": "brand-story.webp",
+      "sourceFilename": "brand-story.webp",
+      "outputPath": "public/images/restaurant/brand-story.webp",
+      "width": 1600,
+      "height": 1200,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/restaurant/brand-story-400.webp",
+          "fileSizeBytes": 8082
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/brand-story-800.webp",
+          "fileSizeBytes": 14458
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/brand-story-1200.webp",
+          "fileSizeBytes": 24740
+        },
+        {
+          "width": 1600,
+          "height": 1200,
+          "outputPath": "public/images/restaurant/brand-story.webp",
+          "fileSizeBytes": 34166
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Brand Story at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ce74e32037083c5e200d6d22e82594eb11910228239ce48b2f1f241cdd78ffca",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 34166
+    },
+    {
+      "assetId": "gallery-01",
+      "title": "Gallery 01",
+      "category": "gallery",
+      "expectedFilename": "gallery-01.webp",
+      "sourceFilename": "gallery-01.webp",
+      "outputPath": "public/images/gallery/gallery-01.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-01-400.webp",
+          "fileSizeBytes": 8978
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-01-800.webp",
+          "fileSizeBytes": 18468
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-01.webp",
+          "fileSizeBytes": 31764
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 01 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ce9e439fbe227f6bf206b5b7357ea6228185269fd75be7becc9c2c016ce2a090",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31764
+    },
+    {
+      "assetId": "gallery-02",
+      "title": "Gallery 02",
+      "category": "gallery",
+      "expectedFilename": "gallery-02.webp",
+      "sourceFilename": "gallery-02.webp",
+      "outputPath": "public/images/gallery/gallery-02.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-02-400.webp",
+          "fileSizeBytes": 9416
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-02-800.webp",
+          "fileSizeBytes": 18908
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-02.webp",
+          "fileSizeBytes": 32560
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 02 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "a1030fc7983291fa4800a975eafe5a9005280987689beb0aaf2c2998a4be267d",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32560
+    },
+    {
+      "assetId": "gallery-03",
+      "title": "Gallery 03",
+      "category": "gallery",
+      "expectedFilename": "gallery-03.webp",
+      "sourceFilename": "gallery-03.webp",
+      "outputPath": "public/images/gallery/gallery-03.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-03-400.webp",
+          "fileSizeBytes": 9240
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-03-800.webp",
+          "fileSizeBytes": 18746
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-03.webp",
+          "fileSizeBytes": 32300
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 03 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "34e225e7c6df0ec279653473be1f65357182daeb21a0ae28f2ee6c5eb47d4935",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32300
+    },
+    {
+      "assetId": "gallery-04",
+      "title": "Gallery 04",
+      "category": "gallery",
+      "expectedFilename": "gallery-04.webp",
+      "sourceFilename": "gallery-04.webp",
+      "outputPath": "public/images/gallery/gallery-04.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-04-400.webp",
+          "fileSizeBytes": 9378
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-04-800.webp",
+          "fileSizeBytes": 18476
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-04.webp",
+          "fileSizeBytes": 32518
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 04 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "648cbc40545af2ecb5d9fbd7151c545cc24eddde0ff80b57a540c3c0cc559dcc",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32518
+    },
+    {
+      "assetId": "gallery-05",
+      "title": "Gallery 05",
+      "category": "gallery",
+      "expectedFilename": "gallery-05.webp",
+      "sourceFilename": "gallery-05.webp",
+      "outputPath": "public/images/gallery/gallery-05.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-05-400.webp",
+          "fileSizeBytes": 8974
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-05-800.webp",
+          "fileSizeBytes": 18256
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-05.webp",
+          "fileSizeBytes": 31624
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 05 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "0857d245d250376cf0cb0c562b284c2607760ac8f967668ba069145af3a7455f",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31624
+    },
+    {
+      "assetId": "gallery-06",
+      "title": "Gallery 06",
+      "category": "gallery",
+      "expectedFilename": "gallery-06.webp",
+      "sourceFilename": "gallery-06.webp",
+      "outputPath": "public/images/gallery/gallery-06.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-06-400.webp",
+          "fileSizeBytes": 9338
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-06-800.webp",
+          "fileSizeBytes": 18278
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-06.webp",
+          "fileSizeBytes": 31830
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 06 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "702c19fcd7fe86be82b474139fadfec3c187c96c1dd125304ff382308c911e1e",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31830
+    },
+    {
+      "assetId": "gallery-07",
+      "title": "Gallery 07",
+      "category": "gallery",
+      "expectedFilename": "gallery-07.webp",
+      "sourceFilename": "gallery-07.webp",
+      "outputPath": "public/images/gallery/gallery-07.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-07-400.webp",
+          "fileSizeBytes": 9486
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-07-800.webp",
+          "fileSizeBytes": 18738
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-07.webp",
+          "fileSizeBytes": 32434
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 07 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5a7516c8eb89aee4f92191a691db47d7390530b8a96b1b26628bbac4de0e8cf9",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32434
+    },
+    {
+      "assetId": "gallery-08",
+      "title": "Gallery 08",
+      "category": "gallery",
+      "expectedFilename": "gallery-08.webp",
+      "sourceFilename": "gallery-08.webp",
+      "outputPath": "public/images/gallery/gallery-08.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-08-400.webp",
+          "fileSizeBytes": 9090
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-08-800.webp",
+          "fileSizeBytes": 18332
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-08.webp",
+          "fileSizeBytes": 31662
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 08 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "cbec41fbd319b2a035f87a1a5144fb69f91523ec2c498a5ba8f500b724b2c620",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31662
+    },
+    {
+      "assetId": "gallery-09",
+      "title": "Gallery 09",
+      "category": "gallery",
+      "expectedFilename": "gallery-09.webp",
+      "sourceFilename": "gallery-09.webp",
+      "outputPath": "public/images/gallery/gallery-09.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 400,
+          "height": 300,
+          "outputPath": "public/images/gallery/gallery-09-400.webp",
+          "fileSizeBytes": 9380
+        },
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/gallery/gallery-09-800.webp",
+          "fileSizeBytes": 18648
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/gallery/gallery-09.webp",
+          "fileSizeBytes": 32324
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Gallery 09 at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "146a81a92df47a678274cbab6bea89cc2bfd6877d104a77321b0d93a7de43f68",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 32324
+    },
+    {
+      "assetId": "lunch-special-combo",
+      "title": "Lunch Special Combo",
+      "category": "promotions",
+      "expectedFilename": "lunch-special-combo.webp",
+      "sourceFilename": "lunch-special-combo.webp",
+      "outputPath": "public/images/promotions/lunch-special-combo.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/lunch-special-combo-800.webp",
+          "fileSizeBytes": 13554
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/lunch-special-combo-1200.webp",
+          "fileSizeBytes": 20534
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/lunch-special-combo.webp",
+          "fileSizeBytes": 31388
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Lunch Special Combo at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "caf9fa873eefd04e44eb8c1b96c02a0d922437a8a2efef16fc28a18cfd776a4f",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31388
+    },
+    {
+      "assetId": "bulk-order-chicken-handi",
+      "title": "Bulk Order Chicken Handi",
+      "category": "promotions",
+      "expectedFilename": "bulk-order-chicken-handi.webp",
+      "sourceFilename": "bulk-order-chicken-handi.webp",
+      "outputPath": "public/images/promotions/bulk-order-chicken-handi.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/bulk-order-chicken-handi-800.webp",
+          "fileSizeBytes": 10376
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/bulk-order-chicken-handi-1200.webp",
+          "fileSizeBytes": 15556
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/bulk-order-chicken-handi.webp",
+          "fileSizeBytes": 23312
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Bulk Order Chicken Handi at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "6bb12cdbc97a0e732c8d5c4f65107a38502df480a30eb25b31ab64c54d00f305",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23312
+    },
+    {
+      "assetId": "bulk-order-mutton-handi",
+      "title": "Bulk Order Mutton Handi",
+      "category": "promotions",
+      "expectedFilename": "bulk-order-mutton-handi.webp",
+      "sourceFilename": "bulk-order-mutton-handi.webp",
+      "outputPath": "public/images/promotions/bulk-order-mutton-handi.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/bulk-order-mutton-handi-800.webp",
+          "fileSizeBytes": 10272
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/bulk-order-mutton-handi-1200.webp",
+          "fileSizeBytes": 15446
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/bulk-order-mutton-handi.webp",
+          "fileSizeBytes": 23318
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Bulk Order Mutton Handi at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5da5f5f53ca52c7915fcc8639b68e609c925b79779b4d95ce56e1a5300e954cd",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23318
+    },
+    {
+      "assetId": "bulk-order-sweets",
+      "title": "Bulk Order Sweets",
+      "category": "promotions",
+      "expectedFilename": "bulk-order-sweets.webp",
+      "sourceFilename": "bulk-order-sweets.webp",
+      "outputPath": "public/images/promotions/bulk-order-sweets.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/bulk-order-sweets-800.webp",
+          "fileSizeBytes": 8296
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/bulk-order-sweets-1200.webp",
+          "fileSizeBytes": 12066
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/bulk-order-sweets.webp",
+          "fileSizeBytes": 18142
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Bulk Order Sweets at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "3911f7a04c3a3bd6b817dca6128b1ee5b4186d8fbac6aa3b174310d021d026c0",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 18142
+    },
+    {
+      "assetId": "promotion-lunch-combo",
+      "title": "Promotion Lunch Combo",
+      "category": "promotions",
+      "expectedFilename": "promotion-lunch-combo.webp",
+      "sourceFilename": "promotion-lunch-combo.webp",
+      "outputPath": "public/images/promotions/promotion-lunch-combo.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/promotion-lunch-combo-800.webp",
+          "fileSizeBytes": 13272
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/promotion-lunch-combo-1200.webp",
+          "fileSizeBytes": 20918
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/promotion-lunch-combo.webp",
+          "fileSizeBytes": 31882
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Promotion Lunch Combo at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ce2c24f34e42cc92e653be18ff05022593c0cbfef18c5a6e27f06c21c059bee6",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 31882
+    },
+    {
+      "assetId": "promotion-family-biryani",
+      "title": "Promotion Family Biryani",
+      "category": "promotions",
+      "expectedFilename": "promotion-family-biryani.webp",
+      "sourceFilename": "promotion-family-biryani.webp",
+      "outputPath": "public/images/promotions/promotion-family-biryani.webp",
+      "width": 1600,
+      "height": 800,
+      "aspectRatio": "2:1",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 400,
+          "outputPath": "public/images/promotions/promotion-family-biryani-800.webp",
+          "fileSizeBytes": 10298
+        },
+        {
+          "width": 1200,
+          "height": 600,
+          "outputPath": "public/images/promotions/promotion-family-biryani-1200.webp",
+          "fileSizeBytes": 15516
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "outputPath": "public/images/promotions/promotion-family-biryani.webp",
+          "fileSizeBytes": 23154
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 256000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Promotion Family Biryani at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "709e4a50421de6eb9590aee6abee5999cd1d6a62da2b7efe78e78c9befd9b39f",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": false,
+      "fileSizeBytes": 23154
+    },
+    {
+      "assetId": "social-share",
+      "title": "Social Share",
+      "category": "social",
+      "expectedFilename": "social-share.jpg",
+      "sourceFilename": "social-share.jpg",
+      "outputPath": "public/images/social/social-share.jpg",
+      "width": 1200,
+      "height": 630,
+      "aspectRatio": "40:21",
+      "responsiveVariants": [],
+      "format": "jpg",
+      "compressionQuality": 88,
+      "maxTargetFileSize": 204800,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Illustrated development placeholder for Social Share at Romix.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "edf2cc3767a65680a16126790fb93070c6bef18b9a39651575577be8c1e18b9e",
+      "lastUpdated": "2026-12-05T10:06:49Z",
+      "required": true,
+      "fileSizeBytes": 38500
+    }
+  ]
+}

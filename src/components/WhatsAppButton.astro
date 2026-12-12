@@ -1,0 +1,6 @@
+---
+import { MessageCircle } from "@lucide/astro";
+import { site } from "../config/site";
+const href = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}` : undefined;
+---
+{href && <a class="whatsapp-button" href={href} target="_blank" rel="noreferrer" aria-label="Chat with Romix on WhatsApp" data-analytics-event="whatsapp_click"><MessageCircle size={21} /></a>}

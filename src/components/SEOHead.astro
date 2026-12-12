@@ -1,0 +1,32 @@
+---
+import manifest from "../data/image-manifest.json";
+import { canonicalSiteUrl, isPublicRelease, publicIndexingEnabled, site } from "../config/site";
+interface Props { title: string; description: string; pathname: string; noIndex?: boolean; canonicalUrl?: string; }
+const { title, description, pathname, noIndex = false, canonicalUrl } = Astro.props;
+const canIndex = publicIndexingEnabled && !noIndex;
+const canonical = canonicalUrl || (canonicalSiteUrl ? new URL(pathname, `${canonicalSiteUrl}/`).toString() : undefined);
+const socialAsset = manifest.assets.find((asset) => asset.assetId === "social-share");
+const socialImageReady = Boolean(socialAsset && (!isPublicRelease || (!socialAsset.isPlaceholder && socialAsset.approvalStatus === "approved")));
+const socialImagePath = socialImageReady && socialAsset ? `/${socialAsset.outputPath.replace(/^public\//, "")}` : undefined;
+const socialImage = socialImagePath ? new URL(socialImagePath, canonical ?? Astro.url.origin).toString() : undefined;
+const icon = manifest.assets.find((asset) => asset.assetId === "romix-icon");
+const iconReady = Boolean(icon && (!isPublicRelease || (!icon.isPlaceholder && icon.approvalStatus === "approved")));
+const iconPath = iconReady && icon ? `/${icon.outputPath.replace(/^public\//, "")}` : undefined;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={canIndex ? "index, follow, max-image-preview:large" : "noindex, nofollow, noarchive"} />
+<meta name="googlebot" content={canIndex ? "index, follow, max-image-preview:large" : "noindex, nofollow, noarchive"} />
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={`${site.brandName} · ${site.tagline}`} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+{socialImage && <><meta property="og:image" content={socialImage} /><meta property="og:image:width" content={String(socialAsset?.width)} /><meta property="og:image:height" content={String(socialAsset?.height)} /><meta property="og:image:alt" content={socialAsset?.altText} /></>}
+<meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{socialImage && <><meta name="twitter:image" content={socialImage} /><meta name="twitter:image:alt" content={socialAsset?.altText} /></>}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{iconPath && <><link rel="icon" type="image/png" sizes="512x512" href={iconPath} /><link rel="apple-touch-icon" href={iconPath} /></>}

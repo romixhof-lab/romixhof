@@ -1,0 +1,63 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+import MenuDocument from "../components/MenuDocument.astro";
+import ServicePage from "../components/ServicePage.astro";
+import ReservationPage from "../components/ReservationPage.astro";
+import AboutPage from "../components/AboutPage.astro";
+import ContactPage from "../components/ContactPage.astro";
+import GalleryPage from "../components/GalleryPage.astro";
+import LegalPage from "../components/LegalPage.astro";
+import CampaignLandingPage from "../components/CampaignLandingPage.astro";
+import CateringPage from "../components/CateringPage.astro";
+import { campaignLandingPages } from "../data/campaigns";
+import { site, featureEnabled, isPublicRelease } from "../config/site";
+export function getStaticPaths() {
+const shellPages = {
+  "menus": { title: "Menus", eyebrow: "THE ROMIX TABLE", description: "Explore the menus and find a flavour for every moment.", assetId: "banner-menu", breadcrumb: [{ label: "Menus" }], cards: [{ title: "Lunch Menu", assetId: "menu-lunch", href: "/menus/lunch/" }, { title: "Dinner Menu", assetId: "menu-dinner", href: "/menus/dinner/" }, { title: "Drinks Menu", assetId: "menu-drinks", href: "/menus/drinks/" }, { title: "Dessert Menu", assetId: "menu-desserts", href: "/menus/desserts/" }], note: "Our menus are being prepared. Sample dishes shown around the site are illustrative placeholders, not a confirmed menu." },
+  "menus/lunch": { title: "Lunch Menu", eyebrow: "A GOOD MIDDAY PAUSE", description: "A first look at the Romix lunch menu.", assetId: "menu-lunch", breadcrumb: [{ label: "Menus", href: "/menus/" }, { label: "Lunch Menu" }], note: "Lunch menu details and pricing will be added when the approved menu is available." },
+  "menus/dinner": { title: "Dinner Menu", eyebrow: "EVENINGS AT ROMIX", description: "Discover the dinner menu at Romix.", assetId: "menu-dinner", breadcrumb: [{ label: "Menus", href: "/menus/" }, { label: "Dinner Menu" }], note: "Dinner menu details and pricing will be added when the approved menu is available." },
+  "menus/drinks": { title: "Drinks Menu", eyebrow: "POUR SOMETHING LOVELY", description: "A preview of the drinks menu at Romix.", assetId: "menu-drinks", breadcrumb: [{ label: "Menus", href: "/menus/" }, { label: "Drinks Menu" }], note: "Drinks menu details will be added when the approved menu is available." },
+  "menus/desserts": { title: "Dessert Menu", eyebrow: "A SWEET FINISH", description: "Save a little room for dessert at Romix.", assetId: "menu-desserts", breadcrumb: [{ label: "Menus", href: "/menus/" }, { label: "Dessert Menu" }], note: "Dessert menu details will be added when the approved menu is available." },
+  "reserve": { title: "Find a Table", eyebrow: "WE LOOK FORWARD TO WELCOMING YOU", description: "Plan your visit to Romix.", assetId: "banner-reserve", breadcrumb: [{ label: "Reserve" }] },
+  "catering": { title: "Catering Services", eyebrow: "ROMIX CATERING", description: "Catering enquiries for gatherings and corporate meals.", assetId: "banner-order", breadcrumb: [{ label: "Catering Services" }] },
+  "order/online": { title: "Order Online", eyebrow: "ROMIX AT HOME", description: "Enjoy Romix wherever you gather.", assetId: "banner-order", breadcrumb: [{ label: "Order", href: "/order/online/" }, { label: "Order Online" }], note: "Online ordering details will be shared when our ordering service is confirmed." },
+  "order/catering": { title: "Order Catering", eyebrow: "FEED A GATHERING", description: "Bring the flavours of Romix to your next occasion.", assetId: "bulk-order-chicken-handi", breadcrumb: [{ label: "Order", href: "/order/" }, { label: "Catering" }] },
+  "order": { title: "Order from Romix", eyebrow: "ROMIX AT HOME", description: "Choose a confirmed way to enjoy Romix beyond the dining room.", assetId: "banner-order", breadcrumb: [{ label: "Order" }] },
+  "about": { title: "About Romix", eyebrow: "THE HOUSE OF FLAVOURS", description: "Discover Romix's multi-cuisine offering.", assetId: "banner-about", breadcrumb: [{ label: "About" }] },
+  "contact": { title: "Contact Romix", eyebrow: "WE WOULD LOVE TO HEAR FROM YOU", description: "Find confirmed contact information for Romix.", assetId: "banner-contact", breadcrumb: [{ label: "Contact" }] },
+  "privacy": { title: "Privacy", eyebrow: "IMPORTANT INFORMATION", description: "Privacy notice pending business owner and legal approval.", assetId: "banner-contact", breadcrumb: [{ label: "Privacy" }] },
+  "terms": { title: "Terms of Use", eyebrow: "IMPORTANT INFORMATION", description: "Terms pending business owner and legal approval.", assetId: "banner-contact", breadcrumb: [{ label: "Terms" }] },
+  "offers": { title: "Romix Offers", eyebrow: "SOMETHING TO LOOK FORWARD TO", description: "Future Romix offers will appear here after approval.", assetId: "banner-menu", breadcrumb: [{ label: "Offers" }] },
+  "restaurant/about": { title: "Our Story", eyebrow: "THE HOUSE OF FLAVOURS", description: "Get to know the spirit behind Romix.", assetId: "banner-about", breadcrumb: [{ label: "Restaurant" }, { label: "About" }], cards: [{ title: "A place to gather", assetId: "brand-story" }, { title: "Made with care", assetId: "restaurant-team" }] },
+  "restaurant/contact": { title: "Contact", eyebrow: "WE WOULD LOVE TO HEAR FROM YOU", description: "Get in touch with the Romix team.", assetId: "banner-contact", breadcrumb: [{ label: "Restaurant" }, { label: "Contact" }], note: "Our address, phone and email will appear here once confirmed." },
+  "gallery": { title: "Gallery", eyebrow: "A GLIMPSE OF ROMIX", description: "A collection of moments from the Romix table.", assetId: "banner-gallery", breadcrumb: [{ label: "Gallery" }], cards: [{ title: "At the table", assetId: "gallery-01" }, { title: "A moment to share", assetId: "gallery-02" }, { title: "Flavours of Romix", assetId: "gallery-03" }, { title: "Gather together", assetId: "gallery-04" }] },
+} as const;
+const releaseOnlyFeatures: Record<string, keyof typeof site.features> = { "reserve": "reservations", "catering": "cateringServices", "order": "onlineOrdering", "order/online": "onlineOrdering", "order/catering": "catering", "offers": "offers" };
+const legacyAliases = new Set(["menus", "menus/lunch", "menus/dinner", "menus/drinks", "menus/desserts", "restaurant/about", "restaurant/contact"]);
+const pages = Object.keys(shellPages).filter((slug) => {
+  if (legacyAliases.has(slug)) return false;
+  if (releaseOnlyFeatures[slug] && !featureEnabled(releaseOnlyFeatures[slug])) return false;
+  if (slug === "offers" && isPublicRelease && !campaignLandingPages.some((campaign) => campaign.approval === "approved")) return false;
+  return true;
+}).map((slug) => ({ params: { slug }, props: { page: shellPages[slug as keyof typeof shellPages] } }));
+const campaigns = campaignLandingPages
+  .filter((campaign) => !isPublicRelease || (featureEnabled("offers") && campaign.approval === "approved"))
+  .map((campaign) => ({ params: { slug: `offers/${campaign.slug}` }, props: { campaign } }));
+return [...pages, ...campaigns];
+}
+const { page, campaign } = Astro.props;
+const slug = Astro.params.slug;
+---
+{campaign ? <CampaignLandingPage campaign={campaign} />
+  : slug === "catering" ? <CateringPage />
+  : slug === "order/catering" ? <MenuDocument kind="catering" />
+  : slug === "reserve" ? <ReservationPage />
+  : slug === "order" ? <ServicePage kind="order" />
+  : slug === "order/online" ? <ServicePage kind="order" titleOverride="Order Online" descriptionOverride="View the configured ways to place an online order from Romix." />
+  : slug === "offers" ? <ServicePage kind="offers" />
+  : slug === "about" || slug === "restaurant/about" ? <AboutPage />
+  : slug === "contact" || slug === "restaurant/contact" ? <ContactPage />
+  : slug === "gallery" ? <GalleryPage />
+  : slug === "privacy" ? <LegalPage kind="privacy" />
+  : slug === "terms" ? <LegalPage kind="terms" />
+  : <EditorialPage {...page} />}

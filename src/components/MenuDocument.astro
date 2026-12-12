@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import MenuCategory from "./MenuCategory.astro";
+import MenuItem from "./MenuItem.astro";
+import MenuSearch from "./MenuSearch.astro";
+import DietaryFilter from "./DietaryFilter.astro";
+import MenuDownload from "./MenuDownload.astro";
+import EnquiryForm from "./EnquiryForm.astro";
+import { isPublicRelease } from "../config/site";
+import type { MenuCategory as MenuCategoryKey, MenuItemData } from "../types/menu";
+import regularMenu from "../data/menu.json";
+import lunchCombos from "../data/lunch-combos.json";
+import bulkOrders from "../data/bulk-orders.json";
+import { menuCards } from "../data/homepage";
+
+type MenuPageKind = "overview" | "lunch" | "dinner" | "drinks" | "desserts" | "catering";
+interface Props { kind: MenuPageKind }
+const { kind } = Astro.props;
+const categoryDetails: { key: MenuCategoryKey; title: string }[] = [
+  { key: "soups", title: "Soups" }, { key: "tandoori-starters", title: "Tandoori Starters" },
+  { key: "starters", title: "Starters" }, { key: "indian-main-course", title: "Indian Main Course" },
+  { key: "chinese", title: "Chinese" }, { key: "biryani", title: "Biryani" }, { key: "breads", title: "Breads" },
+  { key: "lunch-special-combos", title: "Lunch Special Combos" }, { key: "desserts", title: "Desserts" },
+  { key: "add-ons", title: "Add-ons" }, { key: "mojitos-and-beverages", title: "Mojitos and Beverages" },
+  { key: "bulk-orders", title: "Bulk Orders" },
+];
+const pages: Record<MenuPageKind, { title: string; subtitle: string; cover?: string; hero: string; categories: MenuCategoryKey[] }> = {
+  overview: { title: "Our Menus", subtitle: "Discover signature biryanis, authentic Indian flavours, delicious starters and indulgent desserts.", hero: "banner-menu", categories: categoryDetails.map((entry) => entry.key) },
+  lunch: { title: "Lunch Menu", subtitle: "Explore Romix lunch combos, served Monday to Friday from 12 noon to 3 PM IST.", cover: "menu-lunch", hero: "banner-menu", categories: ["lunch-special-combos"] },
+  dinner: { title: "Dinner Menu", subtitle: "Explore the multi-cuisine Romix menu, including biryani, tandoori, Indian and Chinese dishes.", cover: "menu-dinner", hero: "banner-menu", categories: ["soups", "tandoori-starters", "starters", "indian-main-course", "chinese", "biryani", "breads", "desserts", "add-ons"] },
+  drinks: { title: "Drinks Menu", subtitle: "Explore verified Romix mojitos and beverages.", cover: "menu-drinks", hero: "banner-menu", categories: ["mojitos-and-beverages"] },
+  desserts: { title: "Dessert Menu", subtitle: "Discover Romix desserts, including the signature Apricot Delight.", cover: "menu-desserts", hero: "banner-menu", categories: ["desserts"] },
+  catering: { title: "Catering Menu", subtitle: "Bulk-order packages and sweets for gatherings.", hero: "banner-order", categories: ["bulk-orders"] },
+};
+const page = pages[kind];
+const allItems = [
+  ...regularMenu.items, ...lunchCombos.items, ...bulkOrders.items,
+] as MenuItemData[];
+const pageItems = allItems.filter((item) => page.categories.includes(item.category) && (!isPublicRelease || item.verificationStatus === "verified"));
+const visibleCategories = page.categories.map((key) => ({ ...categoryDetails.find((entry) => entry.key === key)!, items: pageItems.filter((item) => item.category === key) })).filter((category) => category.items.length > 0);
+const categoryImages: Partial<Record<MenuCategoryKey, string>> = { soups: "category-soups", "tandoori-starters": "category-tandoori", starters: "category-nonveg-starters", "indian-main-course": "category-indian-curries", chinese: "category-chinese", biryani: "category-biryani", breads: "category-breads", desserts: "category-desserts", "add-ons": "category-add-ons", "mojitos-and-beverages": "category-mojitos" };
+const categoryImageFor = (category: MenuCategoryKey) => categoryImages[category];
+const titleByKind: Record<MenuPageKind, string> = { overview: "Menu", lunch: "Lunch Menu", dinner: "Dinner Menu", drinks: "Drinks Menu", desserts: "Dessert Menu", catering: "Catering Menu" };
+const slugFor = (key: string) => key.replaceAll(" ", "-").toLowerCase();
+const breadcrumbs = kind === "overview" ? [{ label: "Menu" }] : kind === "catering" ? [{ label: "Order", href: "/order/catering/" }, { label: "Catering Menu" }] : [{ label: "Menu", href: "/menu/" }, { label: titleByKind[kind] }];
+---
+<BaseLayout title={`${page.title} | ROMIX`} description={page.subtitle}>
+  <main id="main-content" class="menu-document" data-analytics-page="menu_view" data-analytics-menu-type={kind}>
+    <PageHero title={page.title} eyebrow="ROMIX · HOUSE OF FLAVOURS" description={page.subtitle} assetId={page.hero} breadcrumbs={breadcrumbs} compact />
+
+    {kind === "overview" ? <section class="menu-overview content-wrap"><header class="menu-overview__intro"><p class="eyebrow">EXPLORE THE COLLECTION</p><h2>Something for every craving.</h2><p>Discover our carefully curated selection of signature dishes, refreshing beverages and delightful desserts.</p></header><div class="menu-overview__cards">{menuCards.map((card) => <a href={card.href} class="menu-overview-card"><span class="menu-overview-card__image"><ResponsiveImage assetId={card.assetId} sizes="(min-width: 900px) 25vw, (min-width: 600px) 50vw, 100vw" /></span><span class="menu-overview-card__title">{card.name}<span aria-hidden="true">↗</span></span></a>)}</div></section> : <section class="menu-cover-feature content-wrap">{page.cover && <div class="menu-cover-feature__image"><ResponsiveImage assetId={page.cover} fit="contain" sizes="(min-width: 900px) 32vw, 80vw" /></div>}<div class="menu-cover-feature__copy"><p class="eyebrow">{kind === "catering" ? "ORDERS FOR GATHERINGS" : "THE ROMIX MENU"}</p><h2>{page.title}</h2><p>{page.subtitle}</p>{kind === "lunch" && <div class="lunch-menu-conditions"><p><strong>{lunchCombos.servingConditions.days}</strong> · {lunchCombos.servingConditions.hours} · {lunchCombos.servingConditions.servingQuantity}</p><ul>{lunchCombos.notes.map((note) => <li>{note}</li>)}</ul></div>}</div></section>}
+
+    <section class="menu-explorer content-wrap" data-menu-explorer aria-label={`${page.title} items`}>
+      <header class="menu-explorer__heading"><p class="eyebrow">FIND YOUR FAVOURITE</p><h2>Explore Our Dishes</h2><p>Search the collection or choose a dietary preference.</p></header>
+      {visibleCategories.length > 0 ? <>
+        <div class="menu-tools"><MenuSearch /><DietaryFilter /></div>
+        <nav class="menu-category-nav" aria-label="Menu categories"><ul>{visibleCategories.map((category) => <li><a href={`#${slugFor(category.key)}`} data-analytics-event="menu_category_click" data-analytics-category={category.title}>{category.title}</a></li>)}</ul></nav>
+        <p class="menu-no-results" data-menu-no-results hidden><strong>No dishes found.</strong> Try another name or dietary preference.</p>
+        {visibleCategories.map((category) => <MenuCategory id={slugFor(category.key)} title={category.title} count={category.items.length} imageAssetId={categoryImageFor(category.key)}><div class="menu-item-list">{category.items.map((item) => <MenuItem item={item} />)}</div></MenuCategory>)}
+      </> : <div class="menu-empty-state"><p class="eyebrow">COMING SOON</p><h2>More menu details are being prepared.</h2><p>Please explore another menu in the meantime.</p></div>}
+      {kind === "catering" && <section class="catering-enquiry"><div><p class="eyebrow">PLAN A GATHERING</p><h2>Ask about catering</h2><p>Select a package and share your event details. The Romix team must confirm availability.</p></div><EnquiryForm kind="Catering" packages={bulkOrders.items.map((item) => ({ id: item.id, name: item.name }))} submitLabel="Prepare Catering Enquiry" /></section>}
+      <div class="menu-document__download"><MenuDownload /><a class="text-cta" href="/menu/">Back to all menus <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <button class="menu-back-to-top" type="button" data-menu-back-to-top aria-label="Back to top">↑ <span>Back to top</span></button>
+  </main>
+  <script>
+    const explorer = document.querySelector<HTMLElement>("[data-menu-explorer]");
+    if (explorer) {
+      const search = explorer.querySelector<HTMLInputElement>("[data-menu-search]");
+      const clear = explorer.querySelector<HTMLButtonElement>("[data-menu-clear]");
+      const cards = [...explorer.querySelectorAll<HTMLElement>("[data-menu-item]")];
+      const sections = [...explorer.querySelectorAll<HTMLElement>("[data-menu-category]")];
+      const filters = [...explorer.querySelectorAll<HTMLButtonElement>("[data-dietary-filter]")];
+      const noResults = explorer.querySelector<HTMLElement>("[data-menu-no-results]");
+      let dietary = "all";
+      const update = () => {
+        const query = search?.value.trim().toLocaleLowerCase() ?? "";
+        let shown = 0;
+        cards.forEach((card) => {
+          const matchText = (card.dataset.search ?? "").includes(query);
+          const matchDiet = dietary === "all" || (card.dataset.dietary ?? "").split(" ").includes(dietary);
+          card.hidden = !(matchText && matchDiet);
+          if (!card.hidden) shown += 1;
+        });
+        sections.forEach((section) => { section.hidden = !section.querySelector("[data-menu-item]:not([hidden])"); });
+        if (noResults) noResults.hidden = shown > 0;
+      };
+      search?.addEventListener("input", update);
+      clear?.addEventListener("click", () => { if (search) search.value = ""; search?.focus(); update(); });
+      filters.forEach((button) => button.addEventListener("click", () => {
+        dietary = button.dataset.dietaryFilter ?? "all";
+        filters.forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
+        update();
+      }));
+    }
+    document.querySelector<HTMLButtonElement>("[data-menu-back-to-top]")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+  </script>
+</BaseLayout>

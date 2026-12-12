@@ -1,0 +1,14 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import SocialLinks from "./SocialLinks.astro";
+import GoldButton from "./GoldButton.astro";
+import { site, featureEnabled, directionsUrl, addressLines } from "../config/site";
+import { navigation } from "../data/navigation";
+const links = [
+  ...navigation.flatMap((item) => item.children ? item.children : [item]).filter((item) => ["Home", "Lunch Menu", "Dinner Menu", "Catering Services", "About", "Contact", "Gallery", "Locate Us"].includes(item.label)),
+  ...(featureEnabled("onlineOrdering") ? [{ label: "Order", href: "/order/" }] : []),
+  ...(featureEnabled("catering") ? [{ label: "Catering", href: "/order/catering/" }] : []),
+  { label: "Privacy", href: "/privacy/" }, { label: "Terms", href: "/terms/" },
+];
+---
+<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="Romix home"><ResponsiveImage assetId="romix-logo" fit="contain" /></a><p>{site.tagline}</p><SocialLinks /></div><div><h2>Visit</h2>{addressLines.length ? <address>{site.googleMapsLocationUrl ? <a href={site.googleMapsLocationUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Romix location in Google Maps (opens in a new tab)">{addressLines.map((line, index) => <>{line}{index < addressLines.length - 1 && <br />}</>)}</a> : addressLines.map((line, index) => <>{line}{index < addressLines.length - 1 && <br />}</>)}</address> : <p>Location details coming soon.</p>}{directionsUrl && <a class="text-link" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="directions_click">Get directions ↗</a>}</div><div><h2>Contact</h2>{site.telephone ? <p><a href={`tel:${site.telephone}`} data-analytics-event="call_click">{site.displayPhone}</a></p> : <p>Contact details coming soon.</p>}{site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}{site.openingHours.length ? site.openingHours.map((row) => <p>{row.days}<br />{row.hours}</p>) : <p>Opening hours to be announced.</p>}</div><div><h2>Explore</h2><ul class="footer-links">{links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div></div><div class="footer-cta"><span>Gather around something memorable.</span>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div><div class="footer-bottom"><span>© {new Date().getFullYear()} ROMIX · HOUSE OF FLAVOURS</span><span>Thoughtfully prepared, warmly shared.</span></div></footer>

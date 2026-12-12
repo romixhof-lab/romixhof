@@ -1,0 +1,7 @@
+---
+import { Camera, Share2, CirclePlay, MessageCircle, MapPin } from "@lucide/astro";
+import { site } from "../config/site";
+const whatsappHref = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}` : "";
+const links = [{ label: "Instagram", href: site.instagramUrl, Icon: Camera }, { label: "Facebook", href: site.facebookUrl, Icon: Share2 }, { label: "YouTube", href: site.youtubeUrl, Icon: CirclePlay }, { label: "WhatsApp", href: whatsappHref, Icon: MessageCircle }, { label: "Google Business Profile", href: site.googleBusinessProfileUrl, Icon: MapPin }].filter((item) => item.href);
+---
+<nav class="social-links" aria-label="Social media">{links.map(({ label, href, Icon }) => <a href={href} aria-label={label} target="_blank" rel="noreferrer" data-analytics-event="social_profile_click" data-analytics-platform={label.toLowerCase().replaceAll(" ", "-")}><Icon size={16} stroke-width={1.5} /></a>)}</nav>

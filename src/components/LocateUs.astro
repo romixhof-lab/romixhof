@@ -1,0 +1,28 @@
+---
+import { Clock3, MapPin, Navigation, Phone } from "@lucide/astro";
+import { addressLines, directionsUrl, site } from "../config/site";
+import SectionHeading from "./SectionHeading.astro";
+---
+<section id="locate-us" class="locate-us" aria-labelledby="locate-us-title">
+  <div class="content-wrap">
+    <SectionHeading id="locate-us-title" eyebrow="COME DINE WITH US" title="Locate Us" description="Great food. Warm hospitality. Memorable moments." />
+    <div class="locate-us__layout">
+      <div class="locate-us__details">
+        <h3>{site.brandName}</h3>
+        <p class="locate-us__tagline">{site.tagline}</p>
+        <div class="locate-us__detail">{site.googleMapsLocationUrl ? <a href={site.googleMapsLocationUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Romix location in Google Maps (opens in a new tab)"><MapPin size={20} aria-hidden="true" /></a> : <MapPin size={20} aria-hidden="true" />}{addressLines.length ? <address>{addressLines.map((line, index) => <>{line}{index < addressLines.length - 1 && <br />}</>)}</address> : <p>Location details coming soon.</p>}</div>
+        {site.telephone && <div class="locate-us__detail"><Phone size={20} aria-hidden="true" /><p><a href={`tel:${site.telephone}`}>{site.displayPhone}</a></p></div>}
+        {site.openingHours.length > 0 && <div class="locate-us__detail"><Clock3 size={20} aria-hidden="true" /><div>{site.openingHours.map((row) => <p>{row.days}: {row.hours}</p>)}</div></div>}
+        <div class="locate-us__actions">
+          {directionsUrl && <a class="gold-button gold-button--solid" href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label="Get directions to Romix in Google Maps (opens in a new tab)" data-analytics-event="directions_click"><Navigation size={18} aria-hidden="true" />Get Directions</a>}
+          {site.telephone && <a class="gold-button" href={`tel:${site.telephone}`} data-analytics-event="call_click"><Phone size={18} aria-hidden="true" />Call for Reservations</a>}
+        </div>
+      </div>
+      <div class="locate-us__map">
+        {site.googleMapsEmbedUrl
+          ? <iframe src={site.googleMapsEmbedUrl} title="Romix House of Flavours – Restaurant Location" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          : <div class="locate-us__map-placeholder"><MapPin size={32} aria-hidden="true" /><p>We look forward to welcoming you.</p><span>Location details coming soon.</span></div>}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import DesktopNav from "./DesktopNav.astro";
+import MobileNav from "./MobileNav.astro";
+import GoldButton from "./GoldButton.astro";
+import { Menu, X } from "@lucide/astro";
+import { featureEnabled, isPublicRelease } from "../config/site";
+import manifest from "../data/image-manifest.json";
+interface Props { transparent?: boolean; pathname: string }
+const { transparent = false, pathname } = Astro.props;
+const reservationAvailable = featureEnabled("reservations");
+const logo = manifest.assets.find((asset) => asset.assetId === "romix-logo");
+if (!logo) throw new Error("Image manifest does not contain assetId: romix-logo");
+const showLogo = !logo.isPlaceholder && logo.sourceType !== "synthetic" && (!isPublicRelease || logo.approvalStatus === "approved");
+---
+<header class:list={["site-header", transparent && "site-header--transparent"]} data-header>
+  <div class="header-main"><a class="brand-mark" href="/" aria-label="Romix home">{showLogo && <ResponsiveImage assetId="romix-logo" fit="contain" loading="eager" />}<span class="brand-wordmark" aria-hidden="true" hidden={showLogo}><span>ROMIX</span><small>HOUSE OF FLAVOURS</small></span></a>
+    <DesktopNav pathname={pathname} />
+    <div class="header-actions">{reservationAvailable && <GoldButton href="/reserve/" variant="solid" analyticsEvent="reservation_enquiry_click">Reserve a Table</GoldButton>}<button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open navigation"><Menu class="menu-toggle__open" size={24} /><X class="menu-toggle__close" size={24} /></button></div>
+  </div>
+  <MobileNav pathname={pathname} />
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const trigger = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const mobile = header?.querySelector<HTMLElement>("#mobile-navigation");
+  const logoImage = header?.querySelector<HTMLImageElement>(".brand-mark img");
+  const wordmark = header?.querySelector<HTMLElement>(".brand-wordmark");
+  const showWordmark = () => {
+    console.error("Could not load the Romix logo; showing the temporary wordmark.");
+    if (logoImage) logoImage.closest("picture")?.remove();
+    if (wordmark) wordmark.hidden = false;
+  };
+  logoImage?.addEventListener("error", showWordmark);
+  if (logoImage?.complete && !logoImage.naturalWidth) showWordmark();
+  const setOpen = (open: boolean) => {
+    trigger?.setAttribute("aria-expanded", String(open));
+    trigger?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    if (mobile) mobile.inert = !open;
+    header?.classList.toggle("menu-is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  };
+  trigger?.addEventListener("click", () => setOpen(trigger.getAttribute("aria-expanded") !== "true"));
+  header?.querySelectorAll<HTMLButtonElement>(".mobile-nav__toggle").forEach((button) => button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    button.nextElementSibling?.classList.toggle("is-open", open);
+    button.querySelector("span")!.textContent = open ? "−" : "＋";
+  }));
+  const dropdowns = [...(header?.querySelectorAll<HTMLElement>(".nav-item--dropdown") ?? [])];
+  const setDropdown = (item: HTMLElement, open: boolean) => {
+    item.classList.toggle("dropdown-is-open", open);
+    item.querySelector<HTMLButtonElement>(".nav-dropdown-toggle")?.setAttribute("aria-expanded", String(open));
+  };
+  dropdowns.forEach((item) => {
+    const button = item.querySelector<HTMLButtonElement>(".nav-dropdown-toggle");
+    const openDropdown = () => {
+      dropdowns.forEach((other) => setDropdown(other, other === item));
+    };
+    button?.addEventListener("click", () => {
+      if (button.getAttribute("aria-expanded") === "true") setDropdown(item, false);
+      else openDropdown();
+    });
+    item.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") openDropdown(); });
+    item.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse" && !item.contains(document.activeElement)) setDropdown(item, false); });
+    item.addEventListener("focusout", (event) => { if (!(event.relatedTarget instanceof Node) || !item.contains(event.relatedTarget)) setDropdown(item, false); });
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && item.classList.contains("dropdown-is-open")) {
+        setDropdown(item, false);
+        button?.focus();
+      }
+    });
+  });
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target instanceof Node && !dropdowns.some((item) => item.contains(target))) {
+      dropdowns.forEach((item) => setDropdown(item, false));
+    }
+  });
+  mobile?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  window.addEventListener("resize", () => { if (window.innerWidth > 1200) setOpen(false); });
+  window.addEventListener("scroll", () => header?.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && trigger?.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+</script>

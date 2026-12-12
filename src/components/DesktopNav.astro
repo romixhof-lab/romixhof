@@ -1,0 +1,7 @@
+---
+import DropdownMenu from "./DropdownMenu.astro";
+import { navigation } from "../data/navigation";
+interface Props { pathname: string }
+const { pathname } = Astro.props;
+---
+<nav class="desktop-nav" aria-label="Main navigation"><ul>{navigation.filter((item) => item.href !== "/reserve/").map((item) => item.children ? <DropdownMenu item={item} pathname={pathname} /> : <li class:list={["nav-item", pathname === item.href && "is-active"]}><a class="nav-link" href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</a></li>)}</ul></nav>

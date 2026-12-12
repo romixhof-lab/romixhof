@@ -1,0 +1,5 @@
+---
+interface Props { href: string; variant?: "solid" | "outline"; class?: string; analyticsEvent?: string; analyticsLabel?: string }
+const { href, variant = "outline", class: className = "", analyticsEvent, analyticsLabel } = Astro.props;
+---
+<a class:list={["gold-button", `gold-button--${variant}`, className]} href={href} data-analytics-event={analyticsEvent} data-analytics-label={analyticsLabel}><slot /></a>

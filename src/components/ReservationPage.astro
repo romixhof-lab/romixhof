@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import EnquiryForm from "./EnquiryForm.astro";
+import { site } from "../config/site";
+---
+<BaseLayout title="Find a Table | ROMIX" description="Send a reservation enquiry to Romix.">
+  <main id="main-content"><PageHero title="Find a Table" eyebrow="WE LOOK FORWARD TO WELCOMING YOU" description="Share your preferred date, time and guest count with Romix." assetId="banner-reserve" breadcrumbs={[{ label: "Reserve" }]} compact />
+    <section class="reservation-section content-wrap"><div><p class="eyebrow">RESERVATION ENQUIRY</p><h2>Let us know<br /><em>what works for you.</em></h2><p>Reservations are not confirmed until the Romix team checks availability and responds.</p>{site.telephone && <p>Prefer to call? <a href={`tel:${site.telephone}`}>{site.displayPhone}</a></p>}</div><EnquiryForm kind="Reservation" /></section>
+  </main>
+</BaseLayout>

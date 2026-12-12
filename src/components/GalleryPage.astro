@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { galleryFilters, galleryItems } from "../data/gallery";
+import manifest from "../data/image-manifest.json";
+import { isPublicRelease } from "../config/site";
+const available = galleryItems.flatMap((item) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === item.assetId);
+  if (!asset || (isPublicRelease && (asset.isPlaceholder || asset.approvalStatus !== "approved"))) return [];
+  const src = `/${asset.outputPath.replace(/^public\//, "")}`;
+  const alt = asset.isPlaceholder ? `${asset.title} visual` : asset.altText;
+  return [{ ...item, src, srcset: asset.responsiveVariants.map((entry) => `/${entry.outputPath.replace(/^public\//, "")} ${entry.width}w`).join(", "), width: asset.width, height: asset.height, alt, placeholder: asset.isPlaceholder }];
+});
+---
+<BaseLayout title="Gallery | ROMIX" description="Explore the Romix gallery collection.">
+  <main id="main-content" class="gallery-page">
+    <PageHero title="The Romix Gallery" eyebrow="A GLIMPSE OF ROMIX" description="A visual collection from the Romix table." assetId="banner-gallery" breadcrumbs={[{ label: "Gallery" }]} compact />
+    <section class="gallery-content content-wrap">
+      <div class="gallery-filters" role="group" aria-label="Filter gallery images">{galleryFilters.map((filter, index) => <button type="button" data-gallery-filter={filter} aria-pressed={index === 0 ? "true" : "false"}>{filter}</button>)}</div>
+      <p class="gallery-empty" data-gallery-empty hidden={available.length > 0}>No approved images are available in this category yet.</p>
+      <div class="gallery-grid" data-gallery-grid>{available.map((item, index) => <figure class="gallery-card" data-gallery-card data-categories={item.categories.join("|")} data-index={index}>
+        <button type="button" class="gallery-card__open" data-gallery-open aria-label={`Open image: ${item.title}`}><ResponsiveImage assetId={item.assetId} sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" /><span class="gallery-card__title">{item.title}</span></button>
+      </figure>)}</div>
+    </section>
+    <dialog class="gallery-lightbox" data-gallery-lightbox aria-labelledby="gallery-lightbox-title">
+      <div class="gallery-lightbox__bar"><h2 id="gallery-lightbox-title" data-lightbox-title aria-live="polite"></h2><button type="button" data-lightbox-close aria-label="Close image viewer">×</button></div>
+      <button type="button" class="gallery-lightbox__previous" data-lightbox-previous aria-label="Previous image">‹</button>
+      <figure><img data-lightbox-image alt="" /><figcaption data-lightbox-caption></figcaption></figure>
+      <button type="button" class="gallery-lightbox__next" data-lightbox-next aria-label="Next image">›</button>
+    </dialog>
+  </main>
+  <script define:vars={{ items: available }}>
+    const filters = [...document.querySelectorAll("[data-gallery-filter]")];
+    const cards = [...document.querySelectorAll("[data-gallery-card]")];
+    const empty = document.querySelector("[data-gallery-empty]");
+    let activeFilter = "All";
+    const applyFilter = () => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const categories = (card.dataset.categories ?? "").split("|");
+        const isVisible = activeFilter === "All" || categories.includes(activeFilter);
+        card.hidden = !isVisible;
+        if (isVisible) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    filters.forEach((filter) => filter.addEventListener("click", () => {
+      activeFilter = filter.dataset.galleryFilter ?? "All";
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
+      applyFilter();
+    }));
+    const dialog = document.querySelector("[data-gallery-lightbox]");
+    const image = dialog?.querySelector("[data-lightbox-image]");
+    const title = dialog?.querySelector("[data-lightbox-title]");
+    const caption = dialog?.querySelector("[data-lightbox-caption]");
+    let visibleItems = items;
+    let activeIndex = 0;
+    let lastTrigger = null;
+    const showImage = (index) => {
+      if (!dialog || !image || !title || !caption || visibleItems.length === 0) return;
+      activeIndex = (index + visibleItems.length) % visibleItems.length;
+      const item = visibleItems[activeIndex];
+      image.src = item.src;
+      image.srcset = item.srcset;
+      image.sizes = "90vw";
+      image.width = item.width;
+      image.height = item.height;
+      image.alt = item.alt;
+      title.textContent = item.title;
+      caption.textContent = item.alt;
+    };
+    const openImage = (card) => {
+      const index = Number(card.dataset.index);
+      visibleItems = cards.filter((candidate) => !candidate.hidden).map((candidate) => items[Number(candidate.dataset.index)]);
+      activeIndex = visibleItems.indexOf(items[index]);
+      lastTrigger = card.querySelector("[data-gallery-open]");
+      showImage(Math.max(0, activeIndex));
+      dialog?.showModal();
+      dialog?.querySelector("[data-lightbox-close]")?.focus();
+    };
+    cards.forEach((card) => card.querySelector("[data-gallery-open]")?.addEventListener("click", () => openImage(card)));
+    dialog?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => dialog.close());
+    dialog?.querySelector("[data-lightbox-previous]")?.addEventListener("click", () => showImage(activeIndex - 1));
+    dialog?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => showImage(activeIndex + 1));
+    dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    dialog?.addEventListener("close", () => lastTrigger?.focus());
+    dialog?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); showImage(activeIndex - 1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); showImage(activeIndex + 1); }
+    });
+  </script>
+</BaseLayout>

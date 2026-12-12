@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import SectionHeading from "./SectionHeading.astro";
+import GoldButton from "./GoldButton.astro";
+import { isPublicRelease } from "../config/site";
+import { menuPromises, signatureDishes } from "../data/homepage";
+import manifest from "../data/image-manifest.json";
+const placeholder = (assetId: string) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+  return !asset || asset.isPlaceholder || asset.approvalStatus !== "approved";
+};
+const aboutCards = [
+  { assetId: "hero-chef-cooking", title: "Our Kitchen, Our Commitment", description: "Uncompromising hygiene, meticulous cleanliness, and food prepared with care.", alt: "Romix kitchen showing hygiene and clean food preparation", missing: "Kitchen photograph coming soon" },
+  { assetId: "about-gathering-interior", title: "A Space to Make Memories", description: "Thoughtfully designed interiors where families and friends come together over great food.", alt: "Romix restaurant interiors with modern ambience and seating", missing: "Restaurant interior photograph coming soon" },
+  { assetId: "about-gathering-food", title: "Quality Without Compromise", description: "Carefully selected ingredients, authentic flavours, and a commitment to excellence in every bite.", alt: "Romix food quality spread with biryani, curry, naan and accompaniments", missing: "Food photograph coming soon" },
+].map((card) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === card.assetId);
+  if (!asset) throw new Error(`Missing About image slot: ${card.assetId}`);
+  const available = !asset.isPlaceholder && asset.sourceType !== "synthetic" &&
+    (!isPublicRelease || (asset.approvalStatus === "approved" && asset.assetStatus === "approved"));
+  return { ...card, available };
+});
+const visibleSignatures = signatureDishes.filter((dish) => !isPublicRelease || dish.verifiedFromPdf);
+const storyImage = "romix-our-story-family-and-flavour";
+const showStoryImage = !isPublicRelease || !placeholder(storyImage);
+---
+<BaseLayout title="About Romix | Multi-cuisine Family Restaurant" description="Discover Romix House of Flavours, a multi-cuisine family restaurant with Indian, tandoori and Chinese dishes, Zafrani biryanis, Hyderabadi Marag and Apricot Delight.">
+  <main id="main-content">
+    <PageHero title="Our Story" eyebrow="THE HOUSE OF FLAVOURS" assetId="banner-about" breadcrumbs={[{ label: "About" }]} compact />
+    <section class:list={["about-intro", "content-wrap", !showStoryImage && "about-intro--text-only"]}>
+      <div class="about-story__heading">
+        <p class="eyebrow">OUR STORY</p>
+        <h2>A Dream Served with Passion</h2>
+      </div>
+      {showStoryImage && <figure class="about-image"><ResponsiveImage assetId={storyImage} fit="contain" sizes="(min-width: 1024px) 55vw, 100vw" /></figure>}
+      <div class="about-story__copy">
+        <p>Romix – House of Flavours is the culmination of a dream that began over two decades ago.</p>
+        <p>For our founders, food has always been more than just a passion. With years of corporate experience, followed by an entrepreneurial journey through retail and catering, they pursued their lifelong dream of creating a restaurant where they could proudly bring their own families and friends.</p>
+        <p>Romix was born from a simple belief: <strong>everyone deserves food that is as wholesome, hygienic and thoughtfully prepared as the food we serve our loved ones at home.</strong></p>
+        <p>Nearly a year of meticulous planning, over six months of food trials, collaborations with different chefs, and culinary experiences across India went into bringing Romix to life. Every recipe was carefully crafted to create a distinctive culinary experience — from authentic North Indian delicacies and flavourful biryanis to the nostalgic taste of Indian street-style Chinese cuisine.</p>
+        <p>While our inviting ambience makes every visit special, our true pride lies in our kitchen. We believe in uncompromising hygiene, carefully selected ingredients, no palm oil, no artificial food colours, and a commitment to putting our customers before profits.</p>
+        <p>At Romix, we don't just serve food. We serve the quality we would choose for our own children, the flavours we would share with our friends, and the warmth we would extend to our families.</p>
+        <p class="about-story__closing"><strong>Because if it's not good enough for our family, it's not good enough for yours.</strong></p>
+        <p>— <strong>Our Founders</strong><br />Romix – House of Flavours</p>
+        <p><em>Made with Passion. Served with Integrity.</em></p>
+      </div>
+    </section>
+    <section class="about-editorial content-wrap">
+      <SectionHeading eyebrow="FROM THE KITCHEN" title="Made for gathering" description="A visual taste of the Romix dining experience." />
+      <div class="about-photo-grid">
+        {aboutCards.map((card) => (
+          <article class="about-card">
+            <div class="about-card__media">
+              {card.available
+                ? <ResponsiveImage assetId={card.assetId} alt={card.alt} fit={card.assetId === "about-gathering-interior" ? "contain" : "cover"} sizes="(min-width: 768px) 33vw, 100vw" />
+                : <div class="about-card__placeholder">{card.missing}</div>}
+            </div>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="about-signatures content-wrap"><SectionHeading eyebrow="A TASTE OF ROMIX" title="Signature dishes" description="A selection of flavours that bring people together." /><div class="about-signature-list">{visibleSignatures.map((dish) => <p>{dish.name}</p>)}</div></section>
+    <section class="about-promise content-wrap"><SectionHeading eyebrow="OUR PROMISE" title="Thoughtfully prepared" description="Careful ingredients and preparation are at the heart of every Romix dish." /><ul>{menuPromises.map((promise) => <li>{promise.text}</li>)}</ul></section>
+    <section class="about-cta"><p class="eyebrow">COME TO THE TABLE</p><h2>Discover what sounds good.</h2><GoldButton href="/menu/" variant="solid">Explore the Menu</GoldButton></section>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-intro {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-areas: "heading image" "copy image";
+    align-items: start;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    row-gap: 0;
+  }
+  .about-story__heading { grid-area: heading; }
+  .about-story__copy { grid-area: copy; min-width: 0; }
+  .about-image { grid-area: image; align-self: center; width: 100%; border-radius: 8px; }
+  .about-intro > .about-story__copy > .about-story__closing {
+    margin-top: 1.75rem;
+    color: var(--champagne);
+    font: 400 1.35rem/1.5 var(--heading);
+  }
+  .about-intro--text-only { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "copy"; }
+  .about-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .about-card { min-width: 0; }
+  .about-card__media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--surface); }
+  .about-card__placeholder { display: grid; width: 100%; height: 100%; place-items: center; padding: 1.5rem; color: var(--muted); font-size: .85rem; text-align: center; }
+  .about-card h3 { margin: 1.15rem 0 .55rem; color: var(--champagne); font: 400 1.65rem/1.15 var(--heading); }
+  .about-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+  @media (min-width: 768px) {
+    .about-photo-grid { row-gap: 0; }
+    .about-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  }
+  @media (max-width: 767px) {
+    .about-photo-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 1023px) {
+    .about-intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "image" "copy"; row-gap: 1.5rem; }
+    .about-intro--text-only { grid-template-areas: "heading" "copy"; }
+  }
+</style>
